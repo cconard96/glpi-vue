@@ -7,18 +7,23 @@
         enable_file_upload?: boolean;
         editorProps?: EditorProps;
         fileUploadProps?: FileUploadProps;
+        height?: string;
     }>(), {
         enable_file_upload: false,
         editorProps: () => ({}),
-        fileUploadProps: () => ({})
+        fileUploadProps: () => ({}),
+        height: '150px',
     });
 
-    const model = defineModel<string>();
+    const model = defineModel({
+        default: '',
+        type: String
+    });
 </script>
 
 <template>
     <div>
-        <Editor editorStyle="height: 150px" v-model="model" v-bind="editorProps"></Editor>
+        <Editor :editorStyle="`height: ${height}`" v-model="model" v-bind="editorProps"></Editor>
         <FileUpload v-if="enable_file_upload" v-bind="fileUploadProps"></FileUpload>
     </div>
 </template>

@@ -6,6 +6,21 @@
     import { getUserPicture, releaseUserPicture } from "./useUserPicture";
     import { type ActorInfo } from "./ActorInfoCard.vue";
 
+    interface ActorInfo {
+        id: number,
+        name?: string,
+        username?: string,
+        realname?: string,
+        firstname?: string,
+        title?: string,
+        category?: string,
+        phone?: string,
+        phone2?: string,
+        mobile?: string,
+        email?: string,
+        picture?: string,
+    }
+
     const props = withDefaults(defineProps<{
         actor_type: 'User'|'Group'|'Supplier'|'Contact',
         actor_data: ActorInfo,
@@ -57,9 +72,9 @@
 <template>
     <Avatar
         v-bind="$attrs" class="select-none"
-        :image="picture_url ?? undefined"
-        :label="picture_url ? undefined : initials"
-        :shape="shape" :size="size" @mouseover="actor_card_el?.show" @mouseleave="actor_card_el?.hide"
+        :image="actor_data.picture ? (actor_data.picture.endsWith('picture.png') ? null : actor_data.picture) : null"
+        :label="(!actor_data.picture || actor_data.picture.endsWith('picture.png')) ? initials : null"
+        shape="square" :size="size" @mouseover="actor_card_el?.show" @mouseleave="actor_card_el?.hide"
         @touchstart.passive="actor_card_el?.show" @touchend.passive="actor_card_el?.hide"
         :pt="{ image: { class: 'object-cover object-center aspect-square' } }"
     ></Avatar>
