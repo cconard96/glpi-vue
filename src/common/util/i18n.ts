@@ -91,6 +91,13 @@ const i18n = createI18n({
     missingWarn: false,
 });
 
+
+const getAcceptLanguageHeader = () => {
+    const acceptLanguage = navigator.language || 'en';
+    const resolvedLocale = resolveLocale(acceptLanguage);
+    return resolvedLocale.replace('_', '-');
+};
+
 try {
     const initialLoads = [loadLocaleMessages(i18n.global.locale.value)];
     if (i18n.global.locale.value !== defaultLocale) {
@@ -107,4 +114,5 @@ export {
     i18n,
     supportedAppLocales,
     userLang,
+    getAcceptLanguageHeader,
 }
