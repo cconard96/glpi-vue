@@ -93,7 +93,66 @@
       "deleted": "Deleted"
     },
     "no_results_found": "No results found",
-    "title": "Search"
+    "search_error": "An error occurred while searching.",
+    "title": "Search",
+    "criteria": {
+      "add_group": "Group",
+      "add_rule": "Rule",
+      "field": "Field",
+      "fields": "Fields",
+      "hide": "Hide search criteria",
+      "link": {
+        "and": "AND",
+        "and_not": "AND NOT",
+        "label": "Link",
+        "or": "OR",
+        "or_not": "OR NOT"
+      },
+      "no": "No",
+      "operator": {
+        "after": "after",
+        "before": "before",
+        "contains": "contains",
+        "empty": "is empty",
+        "endswith": "ends with",
+        "equals": "is",
+        "greaterorequal": "greater than or equal to",
+        "greaterthan": "greater than",
+        "in": "is one of",
+        "isnull": "is empty",
+        "label": "Operator",
+        "lessorequal": "less than or equal to",
+        "lessthan": "less than",
+        "notcontains": "not contains",
+        "notempty": "is not empty",
+        "notequals": "is not",
+        "notin": "is not one of",
+        "notnull": "is not empty",
+        "on_or_after": "on or after",
+        "on_or_before": "on or before",
+        "startswith": "starts with"
+      },
+      "remove_group": "Remove group",
+      "remove_rule": "Remove rule",
+      "reset": "Reset",
+      "search": "Search",
+      "select_field": "Select a field",
+      "select_value": "Select a value",
+      "select_values": "Select values",
+      "show": "Show search criteria",
+      "value": "Value",
+      "yes": "Yes",
+      "unparsed_filter": "The current filter cannot be edited with the search criteria:"
+    },
+    "sla": {
+      "progress": "Progress towards the deadline",
+      "exceeded": "Exceeded"
+    },
+    "columns": {
+      "filter": "Search columns",
+      "reset": "Reset to default"
+    },
+    "configure_columns": "Configure columns"
   },
   "home": {
     "tab": {
@@ -647,7 +706,19 @@
       "observer": "Observers",
       "assigned": "Assigned",
       "assigned_to": "Assigned to",
-      "assigned_to_group": "Assigned to group"
+      "assigned_to_group": "Assigned to group",
+      "sla_tto_deadline": "SLA Time to Own Deadline",
+      "sla_tto_progress": "SLA Time to Own Deadline + Progress",
+      "sla_tto_exceeded": "SLA Time to Own Exceeded",
+      "ola_tto_deadline": "OLA Time to Own Deadline",
+      "ola_tto_progress": "OLA Time to Own Deadline + Progress",
+      "ola_tto_exceeded": "OLA Time to Own Exceeded",
+      "sla_ttr_deadline": "SLA Time to Resolve Deadline",
+      "sla_ttr_progress": "SLA Time to Resolve Deadline + Progress",
+      "sla_ttr_exceeded": "SLA Time to Resolve Exceeded",
+      "ola_ttr_deadline": "OLA Time to Resolve Deadline",
+      "ola_ttr_progress": "OLA Time to Resolve Deadline + Progress",
+      "ola_ttr_exceeded": "OLA Time to Resolve Exceeded"
     },
     "task": {
       "fields": {
@@ -1007,6 +1078,103 @@
     }
   },
   "error": {
-    "error": "Error"
+    "error": "Error",
+    "try_again": "Please try again later."
+  },
+  "fields": {
+    "_common": {
+      "id": {
+        "_label": "ID"
+      },
+      "name": {
+        "_label": "Name"
+      },
+      "completename": {
+        "_label": "Complete name"
+      },
+      "comment": {
+        "_label": "Comments"
+      },
+      "content": {
+        "_label": "Description"
+      },
+      "entity": {
+        "_label": "Entity"
+      },
+      "is_recursive": {
+        "_label": "Child entities"
+      },
+      "location": {
+        "_label": "Location"
+      },
+      "category": {
+        "_label": "Category"
+      },
+      "type": {
+        "_label": "Type"
+      },
+      "status": {
+        "_label": "Status"
+      },
+      "manufacturer": {
+        "_label": "Manufacturer"
+      },
+      "model": {
+        "_label": "Model"
+      },
+      "serial": {
+        "_label": "Serial number"
+      },
+      "otherserial": {
+        "_label": "Inventory number"
+      },
+      "user": {
+        "_label": "User"
+      },
+      "group": {
+        "_label": "Group"
+      },
+      "user_tech": {
+        "_label": "Technician in charge"
+      },
+      "group_tech": {
+        "_label": "Group in charge"
+      },
+      "date": {
+        "_label": "Date"
+      },
+      "date_creation": {
+        "_label": "Creation date"
+      },
+      "date_mod": {
+        "_label": "Last update"
+      }
+    },
+    "_itil": {
+      "date": {
+        "_label": "Opening date"
+      },
+      "user_recipient": {
+        "_label": "Writer"
+      },
+      "user_editor": {
+        "_label": "Last edit by"
+      }
+    },
+    "Ticket": {
+      "name": {
+        "_label": "Title"
+      }
+    },
+    "Change": {
+      "name": {
+        "_label": "Title"
+      }
+    },
+    "Problem": {
+      "name": {
+        "_label": "Title"
+      }
+    }
   }
 }

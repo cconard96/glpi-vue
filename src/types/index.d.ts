@@ -68,6 +68,8 @@ interface OpenAPISchemaDefinition {
     items?: OpenAPISchemaDefinition;
     /** @description Custom property to indicate the internal GLPI itemtype/class related to this schema */
     'x-itemtype'?: string;
+    /** @description Custom property to indicate the name of the full schema of a joined object (Ex: "Location" for a location dropdown) */
+    'x-full-schema'?: string;
     'x-mapped-property'?: boolean;
     'x-mapped-from'?: string;
     'x-mapper'?: (value: any) => any;
