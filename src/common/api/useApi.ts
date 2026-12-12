@@ -9,6 +9,7 @@ import { useSessionStore } from "@/common/useSessionStore";
 import {type components} from "../../../data/hlapiv2_schema";
 import { OpenAPISchemaDefinition } from "@/types";
 import { useIndexedDB } from "@/common/useIndexedDB.ts";
+import { getAcceptLanguageHeader } from "@/common/util/i18n.ts";
 
 interface GraphQLResponseData {
     errors?: any;
@@ -71,6 +72,7 @@ export function useApi() {
             'GLPI-Entity': session.active_entity.id,
             'GLPI-Entity-Recursive': session.active_entity.recursive,
             'GLPI-Profile': session.active_profile.id,
+            'Accept-Language': getAcceptLanguageHeader(),
         }
     }
 
@@ -259,6 +261,21 @@ export function useApi() {
         });
     }
 
+    /**
+     * Escape a value for use (unquoted) in an RSQL filter of the GLPI HL API.
+     * The lexer allows `;`, `,`, `(`, `)` and `\` to be escaped with a backslash.
+     */
+    function rsqlEscape(value: string): string {
+        return value.replace(/[;,()\\]/g, '\\$&');
+    }
+
+    /**
+     * Escape a string to be embedded in a double-quoted GraphQL string literal (e.g. the `filter` argument)
+     */
+    function graphQLStringEscape(value: string): string {
+        return value.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n').replace(/\r/g, '\\r');
+    }
+
     return {
         getComponentSchema,
         search,
@@ -269,5 +286,7 @@ export function useApi() {
         apollo_client,
         getValidSchemaTypesFromItemtypes,
         getCompleteFieldsRequestForSchema,
+        rsqlEscape,
+        graphQLStringEscape,
     };
 }

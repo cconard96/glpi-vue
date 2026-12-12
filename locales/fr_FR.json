@@ -86,7 +86,10 @@
     "name": "Nom",
     "color": "Couleur",
     "loading": "Chargement",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "back": "",
+    "continue": "",
+    "submit": ""
   },
   "search": {
     "placeholder": "Rechercher",
@@ -795,7 +798,18 @@
         "default": "Par défaut"
       }
     },
-    "show_queues": "Files d'attente"
+    "show_queues": "Files d'attente",
+    "ticket_type": {
+      "incident": "",
+      "request": ""
+    },
+    "urgency": {
+      "very_low": "",
+      "low": "",
+      "medium": "",
+      "high": "",
+      "very_high": ""
+    }
   },
   "tools": {
     "menu_label": "Outils",
@@ -1205,5 +1219,52 @@
         "_label": "Titre"
       }
     }
+  },
+  "form": {
+    "questions": {
+      "item": {
+        "unsupported_itemtype": "",
+        "category": {
+          "glpi_objects": ""
+        }
+      }
+    },
+    "validation": {
+      "must": {
+        "greater_than": "",
+        "greater_than_or_equals": "",
+        "less_than": "",
+        "less_than_or_equals": "",
+        "match_regex": "",
+        "length_greater_than": "",
+        "length_greater_than_or_equals": "",
+        "length_less_than": "",
+        "length_less_than_or_equals": ""
+      },
+      "must_not": {
+        "match_regex": "",
+        "greater_than": "",
+        "greater_than_or_equals": "",
+        "less_than": "",
+        "less_than_or_equals": "",
+        "length_greater_than": "",
+        "length_greater_than_or_equals": "",
+        "length_less_than": "",
+        "length_less_than_or_equals": ""
+      },
+      "invalid": "",
+      "valid_number": "",
+      "mandatory": "",
+      "email": ""
+    },
+    "submit": {
+      "not_supported": {
+        "title": "",
+        "detail": ""
+      },
+      "error": ""
+    },
+    "step_progress": "",
+    "not_found": ""
   }
 }
