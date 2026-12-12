@@ -65,6 +65,47 @@ export const routes: RouteRecordRaw[] = [
             { name: 'Homepage', path: '/', component: () => import('@/modules/home/Homepage.vue'), props: true },
             { name: 'ServiceCatalog', path: '/ServiceCatalog', component: () => import('@/modules/home/HelpdeskView.vue'), props: true },
             {
+                name: 'ITILTimeline',
+                path: 'assistance/:itemtype(ticket|change|problem)/:id(\\d+)',
+                component: () => import('@/modules/assistance/timeline/TimelineView.vue'),
+                props: (route: RouteLocationNormalizedGeneric) => {
+                    const id = parseInt(route.params.id as string);
+                    return {
+                        itemtype: route.params.itemtype,
+                        id: isNaN(id) ? null : id,
+                    };
+                },
+                meta: {
+                    breadcrumbs: (route: RouteLocationNormalizedGeneric) => {
+                        return [
+                            { label: getComponentModuleLabel('assistance'), disabled: true },
+                            { label: normalizeItemtype(route.params.itemtype as string), route: `/assistance/${route.params.itemtype}` },
+                        ];
+                    }
+                }
+            },
+            {
+                name: 'AssistanceSearch',
+                path: `assistance/:itemtype(ticket|change|problem)`,
+                component: () => import('@/modules/assistance/search/AssistanceSearch.vue'),
+                props: (route) => {
+                    return {
+                        itemtype: normalizeItemtype(route.params.itemtype as string),
+                    };
+                },
+                meta: {
+                    breadcrumbs: (route: RouteLocationNormalizedGeneric) => {
+                        return [
+                            { label: getComponentModuleLabel('assistance'), disabled: true },
+                            { label: normalizeItemtype(route.params.itemtype as string), route: `/assistance/${route.params.itemtype}` }
+                        ];
+                    },
+                    breadcrumbActionsComponent: (route: RouteLocationNormalizedGeneric) => {
+                        return getComponentModuleBreadcrumbActionsComponent('assistance');
+                    }
+                }
+            },
+            {
                 name: 'Search',
                 path: `:component_module(${allModulesPattern})/:itemtype(${itemtypePattern})`,
                 component: () => import('@/common/search/SearchComponent.vue'),
@@ -89,26 +130,6 @@ export const routes: RouteRecordRaw[] = [
                             componentModule = 'projects'; // use projects breadcrumb actions for tools/project search
                         }
                         return getComponentModuleBreadcrumbActionsComponent(componentModule);
-                    }
-                }
-            },
-            {
-                name: 'ITILTimeline',
-                path: 'assistance/:itemtype(ticket|change|problem)/:id(\\d+)',
-                component: () => import('@/modules/assistance/timeline/TimelineView.vue'),
-                props: (route: RouteLocationNormalizedGeneric) => {
-                    const id = parseInt(route.params.id as string);
-                    return {
-                        itemtype: route.params.itemtype,
-                        id: isNaN(id) ? null : id,
-                    };
-                },
-                meta: {
-                    breadcrumbs: (route: RouteLocationNormalizedGeneric) => {
-                        return [
-                            { label: getComponentModuleLabel('assistance'), disabled: true },
-                            { label: normalizeItemtype(route.params.itemtype as string), route: `/assistance/${route.params.itemtype}` },
-                        ];
                     }
                 }
             },

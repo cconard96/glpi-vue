@@ -3,6 +3,7 @@ import {type components} from "../../../../data/hlapiv2_schema";
 import { useSessionStore, ITILSubItemRights, BaseRights, TicketApprovalRights, TicketRights } from "@/common/useSessionStore";
 import { useApi } from "@/common/api/useApi";
 import { useDataHelper } from "@/common/useDataHelper";
+import { getUrgencyImpactPriorityOptions, ITIL_STATUS_ICONS } from "@/common/itilEnums";
 import { AssistanceTimelineItemtype } from "./items/useAssistanceTimelineItem.ts";
 import { BaseItemDefinition, useBaseItem } from "@/types";
 import { useI18n } from "vue-i18n";
@@ -14,8 +15,8 @@ type TimelineItem = components['schemas']['Followup'] | components['schemas']['T
     | components['schemas']['ChangeTask'] | components['schemas']['ProblemTask'] | components['schemas']['Solution']
     | components['schemas']['Document'] | components['schemas']['TicketValidation'] | components['schemas']['ChangeValidation'];
 
-type AssistanceType = 'Ticket' | 'Change' | 'Problem';
-type AssistanceSchema<T extends AssistanceType = AssistanceType> = components['schemas'][T];
+export type AssistanceType = 'Ticket' | 'Change' | 'Problem';
+export type AssistanceSchema<T extends AssistanceType = AssistanceType> = components['schemas'][T];
 
 export const enum AssistanceItemStatus {
     NEW = 1,
@@ -42,20 +43,20 @@ export const AssistanceItemStatusInfo: {
         color: string,
     }
 } = {
-    1: { key: 'new', label: 'New', icon: 'ti ti-circle-filled', color: '#49bf4d' },
-    2: { key: 'assigned', label: 'Processing (Assigned)', icon: 'ti ti-circle', color: '#49bf4d' },
-    3: { key: 'planned', label: 'Processing (Planned)', icon: 'ti ti-calendar', color: '#1b2f62' },
-    4: { key: 'waiting', label: 'Pending', icon: 'ti ti-circle-filled', color: '#ffa500' },
-    5: { key: 'solved', label: 'Solved', icon: 'ti ti-circle', color: '#000000' },
-    6: { key: 'closed', label: 'Closed', icon: 'ti ti-circle-filled', color: '#000000' },
-    7: { key: 'accepted', label: 'Accepted', icon: 'ti ti-circle-check-filled', color: '#00ff00' },
-    8: { key: 'observe', label: 'Review', icon: 'ti ti-eye', color: '#000000' },
-    9: { key: 'eval', label: 'Evaluation', icon: 'ti ti-circle', color: '#add8e6' },
-    10: { key: 'approval', label: 'Approval', icon: 'ti ti-help', color: '#8cabdb' },
-    11: { key: 'test', label: 'Testing', icon: 'ti ti-help', color: '#ffa500' },
-    12: { key: 'qualif', label: 'Qualification', icon: 'ti ti-circle', color: '#ffa500' },
-    13: { key: 'refused', label: 'Refused', icon: 'ti ti-circle-x', color: '#a72f00' },
-    14: { key: 'canceled', label: 'Canceled', icon: 'ti ti-ban', color: '#000000' }
+    1: { key: 'new', label: 'New', ...ITIL_STATUS_ICONS[1] },
+    2: { key: 'assigned', label: 'Processing (Assigned)', ...ITIL_STATUS_ICONS[2] },
+    3: { key: 'planned', label: 'Processing (Planned)', ...ITIL_STATUS_ICONS[3] },
+    4: { key: 'waiting', label: 'Pending', ...ITIL_STATUS_ICONS[4] },
+    5: { key: 'solved', label: 'Solved', ...ITIL_STATUS_ICONS[5] },
+    6: { key: 'closed', label: 'Closed', ...ITIL_STATUS_ICONS[6] },
+    7: { key: 'accepted', label: 'Accepted', ...ITIL_STATUS_ICONS[7] },
+    8: { key: 'observe', label: 'Review', ...ITIL_STATUS_ICONS[8] },
+    9: { key: 'eval', label: 'Evaluation', ...ITIL_STATUS_ICONS[9] },
+    10: { key: 'approval', label: 'Approval', ...ITIL_STATUS_ICONS[10] },
+    11: { key: 'test', label: 'Testing', ...ITIL_STATUS_ICONS[11] },
+    12: { key: 'qualif', label: 'Qualification', ...ITIL_STATUS_ICONS[12] },
+    13: { key: 'refused', label: 'Refused', ...ITIL_STATUS_ICONS[13] },
+    14: { key: 'canceled', label: 'Canceled', ...ITIL_STATUS_ICONS[14] }
 }
 
 type AssistanceDefinition<T extends AssistanceType, U extends AssistanceItemStatus[] = AssistanceItemStatus[]> = BaseItemDefinition<T> & {
@@ -438,17 +439,8 @@ export function useAssistanceItem<T extends AssistanceType>(itemtype: T, item: R
         return getDefinition().icon;
     });
 
-    const urgencyImpactOptions = [
-        {key: 5, label: 'Very high', color: '#ffadad'},
-        {key: 4, label: 'High', color: '#ffbfbf'},
-        {key: 3, label: 'Medium', color: '#ffcece'},
-        {key: 2, label: 'Low', color: '#ffe0e0'},
-        {key: 1, label: 'Very low', color: '#fff2f2'},
-    ];
-    const priorityOptions = [
-        {key: 6, label: 'Major', color: '#ff5555'},
-        ...urgencyImpactOptions
-    ];
+    const urgencyImpactOptions = getUrgencyImpactPriorityOptions(false).map(({ value, label, color }) => ({ key: value, label, color }));
+    const priorityOptions = getUrgencyImpactPriorityOptions(true).map(({ value, label, color }) => ({ key: value, label, color }));
 
     const getTypeName = (count: number) => {
         return getDefinition().getLabel(count);

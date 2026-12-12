@@ -10,20 +10,14 @@
     import DatePicker from "@cjdevstudios/bumblevue/datepicker";
     import InputText from "@cjdevstudios/bumblevue/inputtext";
     import FieldSelect from "@/common/forms/FieldSelect.vue";
+    import { getUrgencyImpactPriorityOptions } from "@/common/itilEnums";
 
     const project: ReturnType<typeof useProject> = inject('mainItem');
     const { formatUsername, formatDateTime } = useDataHelper();
     const toast = useToast();
     const initialValues = project.item.value;
 
-    const priorityOptions = [
-        { key: 6, label: 'Major', color: '#ff5555' },
-        { key: 5, label: 'Very High', color: '#ffadad' },
-        { key: 4, label: 'High', color: '#ffbfbf' },
-        { key: 3, label: 'Medium', color: '#ffcece' },
-        { key: 2, label: 'Low', color: '#ffe0e0' },
-        { key: 1, label: 'Very Low', color: '#fff2f2' }
-    ];
+    const priorityOptions = getUrgencyImpactPriorityOptions(true).map(({ value, label, color }) => ({ key: value, label, color }));
 
     function onFormSubmit(event: FormSubmitEvent) {
         if (!event.valid) {

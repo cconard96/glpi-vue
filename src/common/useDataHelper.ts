@@ -1,4 +1,6 @@
 import { useI18n } from "vue-i18n";
+import { getUrgencyImpactPriorityLabel as getITILEnumLabel } from "@/common/itilEnums";
+import { i18n } from "@/common/util/i18n";
 
 export function useDataHelper() {
     /**
@@ -45,21 +47,13 @@ export function useDataHelper() {
         } else if (user.realname) {
             return user.realname;
         } else {
-            return user.username || user.name || useI18n().t('user.unknown', 'Unknown User');
+            // Uses the global i18n instance so this may be called outside of a component setup (Ex: in computed properties)
+            return user.username || user.name || i18n.global.t('user.unknown', 'Unknown User');
         }
     }
 
     function getUrgencyImpactPriorityLabel(value: number): string {
-        const { t: $t } = useI18n();
-        const labels = {
-            1: $t('common.priority.very_low', 'Very Low'),
-            2: $t('common.priority.low', 'Low'),
-            3: $t('common.priority.medium', 'Medium'),
-            4: $t('common.priority.high', 'High'),
-            5: $t('common.priority.very_high', 'Very High'),
-            6: $t('common.priority.major', 'Major'),
-        };
-        return labels[value] || $t('common.unknown', 'Unknown');
+        return getITILEnumLabel(value);
     }
 
     /**
@@ -124,13 +118,13 @@ export function useDataHelper() {
      * If the difference between the current time and the timestamp is greater than this cutoff, the function will return the absolute time instead of the relative time.
      * Defaults to 24 hours.
      */
-    function formatRelativeTime(timestamp: number|string|Date, relativeCutoff: number = 24 * 60 * 60): string {
+    function formatRelativeTime(timestamp: number|string|Date, relativeCutoff: number|null = 24 * 60 * 60): string {
         const { t: $t } = useI18n();
         const date = new Date(timestamp);
         const now = new Date();
         const diff = Math.floor((now.getTime() - date.getTime()) / 1000); // difference in seconds
 
-        if (relativeCutoff !== undefined && diff > relativeCutoff) {
+        if (relativeCutoff !== null && diff > relativeCutoff) {
             return date.toLocaleString();
         }
 
@@ -150,6 +144,12 @@ export function useDataHelper() {
         if (diff < 604800) return $t('common.relative_time.days_ago', {
             count: Math.floor(diff / 86400),
         }, '{count} days ago');
+        if (diff < 2419200) return $t('common.relative_time.weeks_ago', {
+            count: Math.floor(diff / 604800),
+        }, '{count} weeks ago');
+        if (diff < 29030400) return $t('common.relative_time.months_ago', {
+            count: Math.floor(diff / 2419200),
+        }, '{count} months ago');
         return date.toLocaleString();
     }
 
@@ -170,9 +170,9 @@ export function useDataHelper() {
         return date.toLocaleTimeString();
     }
 
-    function formatDateTime(timestamp: string|number): string {
+    function formatDateTime(timestamp: string|number, formatOptions: Intl.DateTimeFormatOptions = undefined): string {
         const date = new Date(timestamp);
-        return date.toLocaleString();
+        return date.toLocaleString(undefined, formatOptions);
     }
 
     function formatCost(cost: number, currency: string = undefined): string {

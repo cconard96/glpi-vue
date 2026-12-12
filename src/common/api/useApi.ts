@@ -12,6 +12,7 @@ import { useIndexedDB } from "@/common/useIndexedDB.ts";
 
 interface GraphQLResponseData {
     errors?: any;
+    extensions?: any;
 }
 
 // Map of lowercase component names to actual component names
