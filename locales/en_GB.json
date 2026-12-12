@@ -692,7 +692,7 @@
         "avg_rating": "Average Rating"
       },
       "global_report": "Global",
-      "by_hardware_report": "Ny hardware"
+      "by_hardware_report": "By hardware"
     },
     "planning": {
       "label": "Planning"
@@ -761,7 +761,7 @@
       }
     },
     "timeline": {
-      "content": "assistance.timeline.content"
+      "content": "Content"
     },
     "followup": {
       "label": "Followup | Followups"

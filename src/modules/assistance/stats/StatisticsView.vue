@@ -25,7 +25,7 @@
                 {
                     assistance_type: 'Ticket',
                     report_type: 'Asset',
-                    label: $t('assistance.statistics.by_hardware_report', 'Ny hardware'),
+                    label: $t('assistance.statistics.by_hardware_report', 'By hardware'),
                     component: markRaw(defineAsyncComponent(() => import('./AssetStateReport.vue')))
                 },
             ]
@@ -44,7 +44,7 @@
                 {
                     assistance_type: 'Problem',
                     report_type: 'Asset',
-                    label: $t('assistance.statistics.by_hardware_report', 'Ny hardware'),
+                    label: $t('assistance.statistics.by_hardware_report', 'By hardware'),
                     component: markRaw(defineAsyncComponent(() => import('./AssetStateReport.vue')))
                 },
             ]
@@ -63,7 +63,7 @@
                 {
                     assistance_type: 'Change',
                     report_type: 'Asset',
-                    label: $t('assistance.statistics.by_hardware_report', 'Ny hardware'),
+                    label: $t('assistance.statistics.by_hardware_report', 'By hardware'),
                     component: markRaw(defineAsyncComponent(() => import('./AssetStateReport.vue')))
                 },
             ]

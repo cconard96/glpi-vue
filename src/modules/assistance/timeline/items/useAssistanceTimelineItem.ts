@@ -37,7 +37,7 @@ export function useAssistanceTimelineItem(itemtype: AssistanceTimelineItemtype, 
     function getTypeName(count: number) {
         switch (itemtype) {
             case 'content':
-                return $t('assistance.timeline.content');
+                return $t('assistance.timeline.content', 'Content');
             case 'Followup':
                 return $t('assistance.followup.label', count, {
                     default: 'Followup | Followups',
