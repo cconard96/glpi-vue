@@ -1,589 +1,652 @@
 {
   "item": {
-    "add_from_template": "Add from template",
-    "manage_templates": "Manage templates",
-    "new_item": "New {itemLabel}",
+    "add_from_template": "Ajouter à partir d'un modèle",
+    "manage_templates": "Gérer les modèles",
+    "new_item": "Nouveau {itemLabel}",
     "type": "Type | Types",
     "fields": {
-      "name": "Name",
-      "date_begin": "Begin date",
-      "duration": "Duration",
-      "date_end": "End date",
+      "name": "Nom",
+      "date_begin": "Date de début",
+      "duration": "Durée",
+      "date_end": "Date de fin",
       "date": "Date",
-      "category": "Category",
-      "date_creation": "Creation date",
-      "date_expiration": "Expiration date",
-      "status": "Status",
-      "comment": "Comment"
+      "category": "Catégorie",
+      "date_creation": "Date de création",
+      "date_expiration": "Date d'expiration",
+      "status": "Statut",
+      "comment": "Commentaire"
     },
-    "add": "Add",
-    "save": "Save"
+    "add": "Ajouter",
+    "save": "Enregistrer"
   },
   "login": {
-    "title": "Login - {brandName}",
+    "title": "Connexion - {brandName}",
     "error": {
-      "session_expired": "Your session has expired",
-      "fatalAppError": "An error occurred. Please login again."
+      "session_expired": "Votre session a expiré",
+      "fatalAppError": "Une erreur s'est produite. Veuillez vous reconnecter."
     },
     "button": {
-      "login": "Login"
+      "login": "Se connecter"
     }
   },
   "common": {
     "error": {
-      "not_implemented": "Not implemented",
-      "an_error_occured": "An error occurred:",
-      "results_limited": "Results have been limited to {limit} for performance reasons. Please use the search to load more specific results.",
-      "error": "Error",
-      "item_deletion": "Failed to delete the {itemType}. Please try again.",
-      "item_additon": "Failed to add the {itemType}. Please try again.",
-      "item_update": "Failed to update the {itemType}. Please try again.",
-      "go_back_home": "Go back to home",
-      "no_linked_items": "No linked items."
+      "not_implemented": "Non implémenté",
+      "an_error_occured": "Une erreur s'est produite :",
+      "results_limited": "Les résultats ont été limités à {limit} pour des raisons de performances. Veuillez utiliser la recherche pour charger des résultats plus précis.",
+      "error": "Erreur",
+      "item_deletion": "Échec de la suppression de l'élément {itemType}. Veuillez réessayer.",
+      "item_additon": "Échec de l'ajout de l'élément {itemType}. Veuillez réessayer.",
+      "item_update": "Échec de la mise à jour de l'élément {itemType}. Veuillez réessayer.",
+      "go_back_home": "Retour à l'accueil",
+      "no_linked_items": "Aucun élément lié."
     },
-    "main_navigation": "Main Navigation",
+    "main_navigation": "Navigation principale",
     "priority": {
-      "very_low": "Very Low",
-      "low": "Low",
-      "medium": "Medium",
-      "high": "High",
-      "very_high": "Very High",
-      "major": "Major"
+      "very_low": "Très basse",
+      "low": "Basse",
+      "medium": "Moyenne",
+      "high": "Haute",
+      "very_high": "Très haute",
+      "major": "Majeure"
     },
-    "unknown": "Unknown",
+    "unknown": "Inconnu",
     "relative_time": {
-      "just_now": "Just now",
-      "seconds_ago": "{count} seconds ago",
-      "hours_ago": "{count} hours ago",
-      "days_ago": "{count} days ago",
-      "minutes_ago": "{count} minutes ago"
+      "just_now": "À l'instant",
+      "seconds_ago": "Il y a {count} secondes",
+      "hours_ago": "Il y a {count} heures",
+      "days_ago": "Il y a {count} jours",
+      "minutes_ago": "Il y a {count} minutes",
+      "weeks_ago": "Il y a {count} semaines",
+      "months_ago": "Il y a {count} mois"
     },
-    "date_range": "Date range",
-    "close": "Close",
-    "created": "Created {dateTime}",
+    "date_range": "Plage de dates",
+    "close": "Fermer",
+    "created": "Créé le {dateTime}",
     "not_applicable": {
       "short": "N/A"
     },
     "confirm": {
-      "item_deletion": "Are you sure you want to delete this {itemType}?",
-      "item_deletion_title": "Danger Zone"
+      "item_deletion": "Êtes-vous sûr de vouloir supprimer cet élément {itemType} ?",
+      "item_deletion_title": "Zone de danger"
     },
-    "cancel": "Cancel",
-    "delete": "Delete",
-    "edit": "Edit",
+    "cancel": "Annuler",
+    "delete": "Supprimer",
+    "edit": "Modifier",
     "actions": "Actions",
-    "uploaded": "Uploaded {dateTime}",
-    "select_items_to_link": "Select items to link",
+    "uploaded": "Téléversé le {dateTime}",
+    "select_items_to_link": "Sélectionner les éléments à lier",
     "success": {
-      "success": "Success"
+      "success": "Succès"
     },
-    "add": "Add",
-    "purge": "Delete permanently",
-    "restore": "Restore",
-    "content": "Content",
-    "name": "Name",
-    "color": "Color",
-    "loading": "Loading",
-    "retry": "Retry"
+    "add": "Ajouter",
+    "purge": "Supprimer définitivement",
+    "restore": "Restaurer",
+    "content": "Contenu",
+    "name": "Nom",
+    "color": "Couleur",
+    "loading": "Chargement",
+    "retry": "Réessayer"
   },
   "search": {
-    "placeholder": "Search",
+    "placeholder": "Rechercher",
     "item_status": {
-      "active": "Active",
-      "deleted": "Deleted"
+      "active": "Actif",
+      "deleted": "Supprimé"
     },
-    "no_results_found": "No results found",
-    "title": "Search"
+    "no_results_found": "Aucun résultat trouvé",
+    "title": "Recherche",
+    "search_error": "Une erreur s'est produite lors de la recherche.",
+    "search_error_subtitle": "Si le problème persiste, ces détails peuvent vous aider, vous ou l'équipe de support, à identifier le problème :",
+    "search_error_details": "Détails :",
+    "criteria": {
+      "yes": "Oui",
+      "no": "Non",
+      "unparsed_filter": "Le filtre actuel ne peut pas être modifié avec les critères de recherche :",
+      "fields": "Champs",
+      "add_rule": "Règle",
+      "add_group": "Groupe",
+      "search": "Rechercher",
+      "reset": "Réinitialiser",
+      "link": {
+        "and": "ET",
+        "or": "OU",
+        "and_not": "ET NON",
+        "or_not": "OU NON",
+        "label": "Lien"
+      },
+      "operator": {
+        "contains": "contient",
+        "notcontains": "ne contient pas",
+        "startswith": "commence par",
+        "endswith": "se termine par",
+        "equals": "est",
+        "notequals": "n'est pas",
+        "lessthan": "inférieur à",
+        "lessorequal": "inférieur ou égal à",
+        "greaterthan": "supérieur à",
+        "greaterorequal": "supérieur ou égal à",
+        "in": "est l'un de",
+        "notin": "n'est pas l'un de",
+        "empty": "est vide",
+        "notempty": "n'est pas vide",
+        "isnull": "est vide",
+        "notnull": "n'est pas vide",
+        "before": "avant",
+        "on_or_before": "le ou avant",
+        "after": "après",
+        "on_or_after": "le ou après",
+        "label": "Opérateur"
+      },
+      "select_values": "Sélectionner des valeurs",
+      "select_value": "Sélectionner une valeur",
+      "remove_group": "Supprimer le groupe",
+      "remove_rule": "Supprimer la règle",
+      "select_field": "Sélectionner un champ",
+      "field": "Champ",
+      "value": "Valeur",
+      "hide": "Masquer les critères de recherche",
+      "show": "Afficher les critères de recherche"
+    },
+    "configure_columns": "Configurer les colonnes",
+    "columns": {
+      "filter": "Rechercher des colonnes",
+      "reset": "Rétablir les valeurs par défaut"
+    },
+    "sla": {
+      "progress": "Progression vers l'échéance",
+      "exceeded": "Dépassé"
+    }
   },
   "home": {
     "tab": {
-      "dashboard": "Dashboard",
-      "personal": "Personal",
-      "group": "Group",
+      "dashboard": "Tableau de bord",
+      "personal": "Personnel",
+      "group": "Groupe",
       "global": "Global",
-      "rss": "RSS Feeds"
+      "rss": "Flux RSS"
     }
   },
   "service_catalog": {
     "search": {
-      "placeholder": "Search for services and articles..."
+      "placeholder": "Rechercher des services et des articles..."
     }
   },
   "item_form": {
-    "back_to_search": "Back to search results",
-    "include_child_entities": "+ Child entities",
-    "exclude_child_entities": "only",
-    "toggle_child_entities": "Toggle including child entities"
+    "back_to_search": "Retour aux résultats de recherche",
+    "include_child_entities": "+ Entités enfants",
+    "exclude_child_entities": "uniquement",
+    "toggle_child_entities": "Inclure ou non les entités enfants"
   },
   "assets": {
     "computer": {
-      "label": "Computer | Computers"
+      "label": "Ordinateur | Ordinateurs"
     },
     "monitor": {
-      "label": "Monitor | Monitors"
+      "label": "Moniteur | Moniteurs"
     },
     "software": {
-      "label": "Software | Software"
+      "label": "Logiciel | Logiciels"
     },
     "networkequipment": {
-      "label": "Network Equipment | Network Equipment"
+      "label": "Matériel réseau | Matériels réseau"
     },
     "peripheral": {
-      "label": "Peripheral | Peripherals"
+      "label": "Périphérique | Périphériques"
     },
     "printer": {
-      "label": "Printer | Printers"
+      "label": "Imprimante | Imprimantes"
     },
     "cartridge": {
-      "label": "Cartridge | Cartridges"
+      "label": "Cartouche | Cartouches"
     },
-    "menu_label": "Asset | Assets"
+    "menu_label": "Parc | Parc"
   },
   "settings": {
     "core": {
       "lock_use_lock_item": {
-        "label": "Use locks",
+        "label": "Utiliser les verrous",
         "keywords": ""
       },
       "lock_lockprofile_id": {
-        "label": "Profile to be used when viewing a locked item",
+        "label": "Profil à utiliser lors de la consultation d'un élément verrouillé",
         "keywords": ""
       },
       "projecttask_unstarted_states_id": {
-        "label": "Status of unstarted tasks",
+        "label": "Statut des tâches non démarrées",
         "keywords": ""
       },
       "projecttask_inprogress_states_id": {
-        "label": "Status of tasks in progress",
+        "label": "Statut des tâches en cours",
         "keywords": ""
       },
       "projecttask_completed_states_id": {
-        "label": "Status of completed tasks",
+        "label": "Statut des tâches terminées",
         "keywords": ""
       },
       "allow_search_view": {
-        "label": "Items seen",
+        "label": "Éléments vus",
         "keywords": ""
       },
       "allow_search_global": {
-        "label": "Global search",
+        "label": "Recherche globale",
         "keywords": ""
       },
       "allow_search_all": {
-        "label": "Allow searching across all columns, even those not shown",
+        "label": "Autoriser la recherche dans toutes les colonnes, même celles non affichées",
         "keywords": ""
       },
       "list_limit_max": {
-        "label": "Default search results per page limit",
+        "label": "Limite par défaut de résultats de recherche par page",
         "keywords": ""
       },
       "cut": {
-        "label": "Default character limit for summary text",
+        "label": "Limite de caractères par défaut pour les textes résumés",
         "keywords": ""
       },
       "url_maxlength": {
-        "label": "Default URL length limit",
+        "label": "Longueur maximale par défaut des URL",
         "keywords": ""
       },
       "url_base": {
-        "label": "URL of the application",
+        "label": "URL de l'application",
         "keywords": ""
       },
       "text_login": {
-        "label": "Text on login page",
+        "label": "Texte de la page de connexion",
         "keywords": ""
       },
       "helpdesk_doc_url": {
-        "label": "Simplified interface help link",
+        "label": "Lien d'aide de l'interface simplifiée",
         "url_base": {
           "keywords": ""
         }
       },
       "central_doc_url": {
-        "label": "Standard interface help link",
+        "label": "Lien d'aide de l'interface standard",
         "keywords": ""
       },
       "decimal_number": {
-        "label": "Default decimals limit",
+        "label": "Nombre de décimales par défaut",
         "keywords": ""
       },
       "use_public_faq": {
-        "label": "Allow anonymous FAQ access",
+        "label": "Autoriser l'accès anonyme à la FAQ",
         "keywords": ""
       },
       "allow_unauthenticated_uploads": {
-        "label": "Allow unauthenticated uploads",
+        "label": "Autoriser les téléversements non authentifiés",
         "keywords": ""
       },
       "document_max_size": {
-        "label": "Maximum upload size (Mio)",
+        "label": "Taille maximale de téléversement (Mio)",
         "keywords": "",
-        "helpText": "The maximum upload size is primarily determined by the \"upload_max_filesize\" and \"post_max_size\" PHP settings. This setting is to further restrict the uploads for just GLPI."
+        "helpText": "La taille maximale de téléversement est principalement déterminée par les paramètres PHP « upload_max_filesize » et « post_max_size ». Ce paramètre permet de restreindre davantage les téléversements pour GLPI uniquement."
       },
       "dropdown_max": {
-        "label": "Page size for dropdowns",
+        "label": "Taille de page des listes déroulantes",
         "keywords": ""
       },
       "ajax_limit_count": {
-        "label": "Number of options needed to show search in dropdowns",
+        "label": "Nombre d'options nécessaires pour afficher la recherche dans les listes déroulantes",
         "keywords": ""
       },
       "login_remember_time": {
-        "label": "Time to allow auto login (remember me)",
+        "label": "Durée de la connexion automatique (se souvenir de moi)",
         "keywords": ""
       },
       "login_remember_default": {
-        "label": "Default remember me option",
+        "label": "Option « se souvenir de moi » par défaut",
         "keywords": ""
       },
       "display_login_source": {
-        "label": "Display login source",
+        "label": "Afficher la source de connexion",
         "keywords": ""
       },
       "use_password_security": {
-        "label": "Force passwords to comply with security policy",
+        "label": "Imposer le respect de la politique de sécurité des mots de passe",
         "keywords": ""
       },
       "password_min_length": {
-        "label": "Minimum length for passwords",
+        "label": "Longueur minimale des mots de passe",
         "keywords": ""
       },
       "password_need_number": {
-        "label": "Require passwords to contain a number",
+        "label": "Exiger un chiffre dans les mots de passe",
         "keywords": ""
       },
       "password_need_letter": {
-        "label": "Require passwords to contain a lowercase letter",
+        "label": "Exiger une lettre minuscule dans les mots de passe",
         "keywords": ""
       },
       "password_need_caps": {
-        "label": "Require passwords to contain an uppercase letter",
+        "label": "Exiger une lettre majuscule dans les mots de passe",
         "keywords": ""
       },
       "password_need_symbol": {
-        "label": "Require passwords to contain a symbol",
+        "label": "Exiger un symbole dans les mots de passe",
         "keywords": ""
       },
       "password_expiration_delay": {
-        "label": "Password expiration delay in days (-1 to disable)",
+        "label": "Délai d'expiration des mots de passe en jours (-1 pour désactiver)",
         "keywords": ""
       },
       "password_expiration_notice": {
-        "label": "Password expiration notice time in days (-1 to disable)",
+        "label": "Délai d'avertissement d'expiration des mots de passe en jours (-1 pour désactiver)",
         "keywords": ""
       },
       "password_expiration_lock_delay": {
-        "label": "Delay before account deactivation in days after password expiration (-1 to disable)",
+        "label": "Délai en jours avant la désactivation du compte après l'expiration du mot de passe (-1 pour désactiver)",
         "keywords": ""
       },
       "password_init_token_delay": {
-        "label": "Validity period of the password initialization token",
+        "label": "Durée de validité du jeton d'initialisation du mot de passe",
         "keywords": ""
       },
       "non_reusable_passwords_count": {
-        "label": "Number of non-reusable previous passwords",
+        "label": "Nombre d'anciens mots de passe non réutilisables",
         "keywords": ""
       },
       "2fa_suffix": {
-        "label": "2FA Suffix",
+        "label": "Suffixe 2FA",
         "keywords": ""
       },
       "2fa_enforced": {
-        "label": "Enforce 2FA",
+        "label": "Imposer la 2FA",
         "keywords": ""
       },
       "language": {
-        "label": "Language",
+        "label": "Langue",
         "keywords": ""
       },
       "date_format": {
-        "label": "Date format",
+        "label": "Format de date",
         "keywords": ""
       },
       "names_format": {
-        "label": "Names format",
+        "label": "Format des noms",
         "keywords": ""
       },
       "number_format": {
-        "label": "Number format",
+        "label": "Format des nombres",
         "keywords": ""
       },
       "list_limit": {
-        "label": "Results per page",
+        "label": "Résultats par page",
         "keywords": ""
       },
       "backcreated": {
-        "label": "Go to created item after creation",
+        "label": "Aller à l'élément créé après sa création",
         "keywords": ""
       },
       "use_flat_dropdowntree": {
-        "label": "Display the tree dropdown complete name in dropdown inputs",
+        "label": "Afficher le nom complet des intitulés arborescents dans les champs de saisie",
         "keywords": ""
       },
       "use_flat_dropdowntree_on_search_result": {
-        "label": "Display the complete name of tree dropdown in search results",
+        "label": "Afficher le nom complet des intitulés arborescents dans les résultats de recherche",
         "keywords": ""
       },
       "show_count_on_tabs": {
-        "label": "Show count on tabs",
+        "label": "Afficher le nombre sur les onglets",
         "keywords": ""
       },
       "is_ids_visible": {
-        "label": "Show item IDs",
+        "label": "Afficher les ID des éléments",
         "keywords": ""
       },
       "keep_devices_when_purging_item": {
-        "label": "Keep devices when purging an item",
+        "label": "Conserver les composants lors de la purge d'un élément",
         "keywords": ""
       },
       "notification_to_myself": {
-        "label": "Notifications for my changes",
+        "label": "Notifications pour mes modifications",
         "keywords": ""
       },
       "display_count_on_home": {
-        "label": "Results to display on home page",
+        "label": "Résultats à afficher sur la page d'accueil",
         "keywords": ""
       },
       "pdffont": {
-        "label": "PDF export font",
+        "label": "Police pour l'export PDF",
         "keywords": ""
       },
       "csv_delimiter": {
-        "label": "CSV delimiter",
+        "label": "Séparateur CSV",
         "keywords": ""
       },
       "palette": {
-        "label": "Theme",
-        "keywords": "color palette skin"
+        "label": "Thème",
+        "keywords": "couleur palette apparence"
       },
       "page_layout": {
-        "label": "Page layout",
+        "label": "Mise en page",
         "keywords": ""
       },
       "richtext_layout": {
-        "label": "Rich text field layout",
+        "label": "Disposition des champs de texte enrichi",
         "keywords": ""
       },
       "highcontrast_css": {
-        "label": "Enable high contrast",
+        "label": "Activer le contraste élevé",
         "keywords": ""
       },
       "timezone": {
-        "label": "Timezone",
+        "label": "Fuseau horaire",
         "keywords": ""
       },
       "default_central_tab": {
-        "label": "Default homepage tab",
-        "keywords": "central"
+        "label": "Onglet par défaut de la page d'accueil",
+        "keywords": "central accueil"
       },
       "timeline_order": {
-        "label": "Timeline order",
+        "label": "Ordre de la chronologie",
         "keywords": ""
       },
       "show_search_form": {
-        "label": "Show search form above results",
+        "label": "Afficher le formulaire de recherche au-dessus des résultats",
         "keywords": ""
       },
       "search_pagination_on_top": {
-        "label": "Show search pagination above results",
+        "label": "Afficher la pagination au-dessus des résultats",
         "keywords": ""
       },
       "followup_private": {
-        "label": "Private followups by default",
+        "label": "Suivis privés par défaut",
         "keywords": ""
       },
       "show_jobs_at_login": {
-        "label": "Show new tickets on the home page",
+        "label": "Afficher les nouveaux tickets sur la page d'accueil",
         "keywords": ""
       },
       "task_private": {
-        "label": "Private tasks by default",
+        "label": "Tâches privées par défaut",
         "keywords": ""
       },
       "default_requesttypes_id": {
-        "label": "Request sources by default",
+        "label": "Source de la demande par défaut",
         "keywords": ""
       },
       "task_state": {
-        "label": "Tasks state by default",
+        "label": "Statut des tâches par défaut",
         "keywords": ""
       },
       "planned_task_state": {
-        "label": "Planned tasks state by default",
+        "label": "Statut des tâches planifiées par défaut",
         "keywords": ""
       },
       "refresh_views": {
-        "label": "Automatically refresh data (tickets list, project kanban) in minutes.",
+        "label": "Actualiser automatiquement les données (liste des tickets, kanban des projets) en minutes.",
         "keywords": ""
       },
       "set_default_tech": {
-        "label": "Pre-select me as a technician when creating a ticket",
+        "label": "Me présélectionner comme technicien lors de la création d'un ticket",
         "keywords": ""
       },
       "set_default_requester": {
-        "label": "Pre-select me as a requester when creating a ticket",
+        "label": "Me présélectionner comme demandeur lors de la création d'un ticket",
         "keywords": ""
       },
       "set_followup_tech": {
-        "label": "Add me as a technician when adding a ticket follow-up",
+        "label": "M'ajouter comme technicien lors de l'ajout d'un suivi de ticket",
         "keywords": ""
       },
       "set_solution_tech": {
-        "label": "Add me as a technician when adding a ticket solution",
+        "label": "M'ajouter comme technicien lors de l'ajout d'une solution de ticket",
         "keywords": ""
       },
       "timeline_action_btn_layout": {
-        "label": "Action button layout",
+        "label": "Disposition des boutons d'action",
         "keywords": ""
       },
       "timeline_date_format": {
-        "label": "Timeline date display",
+        "label": "Affichage des dates de la chronologie",
         "keywords": ""
       },
       "priority_1": {
-        "label": "Very low priority color",
+        "label": "Couleur de la priorité très basse",
         "keywords": ""
       },
       "priority_2": {
-        "label": "Low priority color",
+        "label": "Couleur de la priorité basse",
         "keywords": ""
       },
       "priority_3": {
-        "label": "Medium priority color",
+        "label": "Couleur de la priorité moyenne",
         "keywords": ""
       },
       "priority_4": {
-        "label": "High priority color",
+        "label": "Couleur de la priorité haute",
         "keywords": ""
       },
       "priority_5": {
-        "label": "Very high priority color",
+        "label": "Couleur de la priorité très haute",
         "keywords": ""
       },
       "priority_6": {
-        "label": "Major priority color",
+        "label": "Couleur de la priorité majeure",
         "keywords": ""
       },
       "duedateok_color": {
-        "label": "Due date OK color",
+        "label": "Couleur d'échéance OK",
         "keywords": ""
       },
       "duedatewarning_color": {
-        "label": "Due date warning color",
+        "label": "Couleur d'échéance en avertissement",
         "keywords": ""
       },
       "duedatewarning_less": {
-        "label": "Warning state threshold",
+        "label": "Seuil de l'état d'avertissement",
         "keywords": ""
       },
       "duedatecritical_color": {
-        "label": "Due date critical color",
+        "label": "Couleur d'échéance critique",
         "keywords": ""
       },
       "duedatecritical_less": {
-        "label": "Critical state threshold",
+        "label": "Seuil de l'état critique",
         "keywords": ""
       },
       "default_dashboard_central": {
-        "label": "Central dashboard",
+        "label": "Tableau de bord central",
         "keywords": ""
       },
       "default_dashboard_assets": {
-        "label": "Assets dashboard",
+        "label": "Tableau de bord du parc",
         "keywords": ""
       },
       "default_dashboard_helpdesk": {
-        "label": "Assistance dashboard",
+        "label": "Tableau de bord de l'assistance",
         "keywords": ""
       },
       "default_dashboard_mini_ticket": {
-        "label": "Mini tickets dashboard",
+        "label": "Mini tableau de bord des tickets",
         "keywords": ""
       },
       "is_notif_enable_default": {
-        "label": "Enable notifications",
+        "label": "Activer les notifications",
         "keywords": ""
       },
       "toast_location": {
-        "label": "Toast location",
-        "keywords": "popup notifications"
+        "label": "Emplacement des notifications contextuelles",
+        "keywords": "popup notifications toast"
       }
     }
   },
   "profile_selector": {
-    "current_profile": "Current profile: {currentProfile}"
+    "current_profile": "Profil actuel : {currentProfile}"
   },
   "entity_selector": {
-    "select_child_entities": "Select child entities",
-    "current_profile_not_valid": "The current profile {currentProfile} is not valid for the selected entity",
-    "select_different_profile": "Please select a different profile"
+    "select_child_entities": "Sélectionner les entités enfants",
+    "current_profile_not_valid": "Le profil actuel {currentProfile} n'est pas valide pour l'entité sélectionnée",
+    "select_different_profile": "Veuillez sélectionner un autre profil"
   },
   "network_status": {
-    "offline": "Offline",
-    "slow_connection": "Slow connection detected",
-    "data_saver": "Data-saver mode active"
+    "offline": "Hors ligne",
+    "slow_connection": "Connexion lente détectée",
+    "data_saver": "Mode économie de données actif"
   },
   "breadcrumbs": {
-    "home": "Home"
+    "home": "Accueil"
   },
   "management": {
     "appliance": {
-      "addRelation": "Add Relation",
-      "label": "Appliance | Appliances",
-      "selectRelationType": "Select relation type",
-      "relationUpdateFailed": "Failed to update some relations.",
-      "relationUpdateSuccess": "Relations updated successfully."
+      "addRelation": "Ajouter une relation",
+      "label": "Application | Applications",
+      "selectRelationType": "Sélectionner le type de relation",
+      "relationUpdateFailed": "Échec de la mise à jour de certaines relations.",
+      "relationUpdateSuccess": "Relations mises à jour avec succès."
     },
-    "menu_label": "Management",
+    "menu_label": "Gestion",
     "license": {
-      "label": "License | Licenses"
+      "label": "Licence | Licences"
     },
     "budget": {
       "label": "Budget | Budgets"
     },
     "supplier": {
-      "label": "Supplier | Suppliers"
+      "label": "Fournisseur | Fournisseurs"
     },
     "contact": {
       "label": "Contact | Contacts"
     },
     "contract": {
-      "label": "Contract | Contracts"
+      "label": "Contrat | Contrats"
     },
     "document": {
       "label": "Document | Documents",
       "fields": {
-        "heading": "Heading"
+        "heading": "Rubrique"
       }
     },
     "line": {
-      "label": "Phone line | Phone lines"
+      "label": "Ligne téléphonique | Lignes téléphoniques"
     },
     "certificate": {
-      "label": "Certificate | Certificates",
+      "label": "Certificat | Certificats",
       "fields": {
-        "dns_name": "DNS name",
-        "dns_suffix": "DNS suffix"
+        "dns_name": "Nom DNS",
+        "dns_suffix": "Suffixe DNS"
       }
     },
     "datacenter": {
-      "label": "Data center | Data centers"
+      "label": "Centre de données | Centres de données"
     },
     "cluster": {
       "label": "Cluster | Clusters"
     },
     "database": {
-      "label": "Database | Databases"
+      "label": "Base de données | Bases de données"
     },
     "domain": {
-      "label": "Domain | Domains"
+      "label": "Domaine | Domaines"
     },
     "cost": {
       "fields": {
-        "cost_time": "Time cost",
-        "cost_fixed": "Fixed cost",
-        "cost_material": "Material cost",
-        "cost_total": "Total cost"
+        "cost_time": "Coût horaire",
+        "cost_fixed": "Coût fixe",
+        "cost_material": "Coût matériel",
+        "cost_total": "Coût total"
       }
     }
   },
@@ -593,203 +656,240 @@
       "label": "Ticket | Tickets"
     },
     "servicecatalog": {
-      "label": "Service catalog"
+      "label": "Catalogue de services"
     },
     "change": {
-      "label": "Change | Changes"
+      "label": "Changement | Changements"
     },
     "problem": {
-      "label": "Problem | Problems"
+      "label": "Problème | Problèmes"
     },
     "statistics": {
-      "label": "Statistics",
-      "number_of_label": "Number of {assistanceType}",
-      "report": "Report",
-      "error_loading": "An error occured while loading the report",
+      "label": "Statistiques",
+      "number_of_label": "Nombre de {assistanceType}",
+      "report": "Rapport",
+      "error_loading": "Une erreur s'est produite lors du chargement du rapport",
       "global_assistance": {
-        "title": "Global Assistance Statistics",
-        "number_open": "Opened",
-        "number_solved": "Solved",
-        "number_late": "Late",
-        "number_closed": "Closed"
+        "title": "Statistiques globales de l'assistance",
+        "number_open": "Ouverts",
+        "number_solved": "Résolus",
+        "number_late": "En retard",
+        "number_closed": "Clos"
       },
       "avg_time": {
-        "title": "Average Time (hours)",
-        "time_solve_avg": "Resolution",
-        "time_close_avg": "Closure",
-        "time_treatment_avg": "Real duration"
+        "title": "Temps moyen (heures)",
+        "time_solve_avg": "Résolution",
+        "time_close_avg": "Clôture",
+        "time_treatment_avg": "Durée réelle"
       },
       "satisfaction_survey": {
-        "title": "Satisfaction Survey",
-        "opened": "Opened",
-        "answered": "Answered"
+        "title": "Enquête de satisfaction",
+        "opened": "Ouvertes",
+        "answered": "Répondues"
       },
       "satisfaction_survey_avg_rating": {
-        "title": "Satisfaction Survey Average Rating",
-        "avg_rating": "Average Rating"
+        "title": "Note moyenne de l'enquête de satisfaction",
+        "avg_rating": "Note moyenne"
       },
       "global_report": "Global",
-      "by_hardware_report": "Ny hardware"
+      "by_hardware_report": "Par matériel"
     },
     "planning": {
       "label": "Planning"
     },
     "fields": {
-      "begin_waiting_date": "Begin waiting date",
-      "resolution_date": "Resolution date",
-      "date_solve": "Solve date",
-      "date_close": "Close date",
-      "priority": "Priority",
-      "urgency": "Urgency",
+      "begin_waiting_date": "Date de début d'attente",
+      "resolution_date": "Date de résolution",
+      "date_solve": "Date de résolution",
+      "date_close": "Date de clôture",
+      "priority": "Priorité",
+      "urgency": "Urgence",
       "impact": "Impact",
-      "private": "Private",
-      "requester": "Requesters",
-      "observer": "Observers",
-      "assigned": "Assigned",
-      "assigned_to": "Assigned to",
-      "assigned_to_group": "Assigned to group"
+      "private": "Privé",
+      "requester": "Demandeurs",
+      "observer": "Observateurs",
+      "assigned": "Attribué",
+      "assigned_to": "Attribué à",
+      "assigned_to_group": "Attribué au groupe",
+      "actiontime": "Durée de l'action",
+      "sla_tto": "SLA Temps de prise en charge",
+      "sla_ttr": "SLA Temps de résolution",
+      "ola_tto": "OLA Temps de prise en charge",
+      "ola_ttr": "OLA Temps de résolution",
+      "sla_level_ttr": "Niveau SLA Temps de résolution",
+      "ola_level_ttr": "Niveau OLA Temps de résolution",
+      "sla_waiting_duration": "Durée d'attente SLA",
+      "ola_waiting_duration": "Durée d'attente OLA",
+      "ola_ttr_begin_date": "Date de début OLA TTR",
+      "ola_tto_begin_date": "Date de début OLA TTO",
+      "sla_tto_deadline": "Échéance SLA du temps de prise en charge",
+      "sla_tto_progress": "Échéance SLA du temps de prise en charge + progression",
+      "sla_tto_exceeded": "Temps de prise en charge SLA dépassé",
+      "ola_tto_deadline": "Échéance OLA du temps de prise en charge",
+      "ola_tto_progress": "Échéance OLA du temps de prise en charge + progression",
+      "ola_tto_exceeded": "Temps de prise en charge OLA dépassé",
+      "sla_ttr_deadline": "Échéance SLA du temps de résolution",
+      "sla_ttr_progress": "Échéance SLA du temps de résolution + progression",
+      "sla_ttr_exceeded": "Temps de résolution SLA dépassé",
+      "ola_ttr_deadline": "Échéance OLA du temps de résolution",
+      "ola_ttr_progress": "Échéance OLA du temps de résolution + progression",
+      "ola_ttr_exceeded": "Temps de résolution OLA dépassé"
     },
     "task": {
       "fields": {
-        "category": "Category"
+        "category": "Catégorie"
       },
-      "label": "Task | Tasks"
+      "label": "Tâche | Tâches"
     },
     "approval": {
       "fields": {
-        "requester": "Requester",
-        "approver": "Approver",
-        "submission_comment": "Submission comment"
+        "requester": "Demandeur",
+        "approver": "Valideur",
+        "submission_comment": "Commentaire de la demande"
       },
-      "original_request": "Original request",
-      "request_answer_status": "Approval request answer: {status}",
-      "label": "Approval | Approvals",
-      "sent_to": "Approval sent to {approver}",
+      "original_request": "Demande initiale",
+      "request_answer_status": "Réponse à la demande de validation : {status}",
+      "label": "Validation | Validations",
+      "sent_to": "Validation envoyée à {approver}",
       "action": {
-        "refuse": "Refuse",
-        "approve": "Approve"
+        "refuse": "Refuser",
+        "approve": "Accepter"
       },
       "status": {
-        "approved": "Approved",
-        "refused": "Refused"
+        "approved": "Accepté",
+        "refused": "Refusé"
       }
     },
     "timeline": {
       "content": "assistance.timeline.content"
     },
     "followup": {
-      "label": "Followup | Followups"
+      "label": "Suivi | Suivis"
     },
     "solution": {
       "label": "Solution | Solutions",
       "answer_status": "{status}",
       "fields": {
-        "status_date": "Status date"
+        "status_date": "Date du statut"
       }
     },
     "document": {
       "label": "Document | Documents"
     },
     "cost": {
-      "label": "Cost | Costs"
+      "label": "Coût | Coûts"
     },
     "approval_answer": {
-      "label": "Approval Answer | Approval Answers"
-    }
+      "label": "Réponse de validation | Réponses de validation"
+    },
+    "queues": {
+      "ticket": {
+        "default": "Par défaut",
+        "triage": "Tri",
+        "recent_solved": "Résolus récemment"
+      },
+      "change": {
+        "default": "Par défaut"
+      },
+      "problem": {
+        "default": "Par défaut"
+      }
+    },
+    "show_queues": "Files d'attente"
   },
   "tools": {
-    "menu_label": "Tools",
+    "menu_label": "Outils",
     "project": {
-      "label": "Project | Projects"
+      "label": "Projet | Projets"
     },
     "reminder": {
-      "label": "Reminder | Reminders"
+      "label": "Note | Notes"
     },
     "rssfeed": {
-      "label": "RSS feed | RSS feeds"
+      "label": "Flux RSS | Flux RSS"
     },
     "knowbase": {
-      "label": "Knowledge base",
-      "search_kb": "Search KB",
-      "save_to_kb": "Save to KB"
+      "label": "Base de connaissances",
+      "search_kb": "Rechercher dans la base de connaissances",
+      "save_to_kb": "Enregistrer dans la base de connaissances"
     },
     "reservation": {
-      "label": "Reservation | Reservations"
+      "label": "Réservation | Réservations"
     },
     "report": {
-      "label": "Report | Reports"
+      "label": "Rapport | Rapports"
     },
     "savedsearch": {
-      "label": "Saved search | Saved searches"
+      "label": "Recherche sauvegardée | Recherches sauvegardées"
     }
   },
   "administration": {
     "menu_label": "Administration",
     "user": {
-      "label": "User | Users"
+      "label": "Utilisateur | Utilisateurs"
     },
     "group": {
-      "label": "Group | Groups"
+      "label": "Groupe | Groupes"
     },
     "entity": {
-      "label": "Entity | Entities"
+      "label": "Entité | Entités"
     },
     "rule": {
-      "label": "Rule | Rules"
+      "label": "Règle | Règles"
     },
     "dictionary": {
-      "label": "Dictionary | Dictionaries"
+      "label": "Dictionnaire | Dictionnaires"
     },
     "profile": {
-      "label": "Profile | Profiles"
+      "label": "Profil | Profils"
     },
     "queuednotification": {
-      "menu_label": "Notification queue"
+      "menu_label": "File d'attente des notifications"
     },
     "log": {
-      "label": "Log | Logs"
+      "label": "Journal | Journaux"
     },
     "inventory": {
-      "menu_label": "Inventory"
+      "menu_label": "Inventaire"
     },
     "form": {
-      "label": "Form | Forms"
+      "label": "Formulaire | Formulaires"
     }
   },
   "setup": {
-    "menu_label": "Setup",
+    "menu_label": "Configuration",
     "assetdefinition": {
-      "label": "Asset definition | Asset definitions"
+      "label": "Définition d'actif | Définitions d'actifs"
     },
     "dropdown": {
-      "label": "Dropdown | Dropdowns",
+      "label": "Intitulé | Intitulés",
       "applianceenvironment": {
-        "label": "Appliance Environment | Appliance Environments"
+        "label": "Environnement d'application | Environnements d'application"
       },
       "followuptemplate": {
-        "label": "Followup template | Followup templates"
+        "label": "Gabarit de suivi | Gabarits de suivi"
       },
       "solutiontype": {
-        "label": "Solution type | Solution types"
+        "label": "Type de solution | Types de solution"
       },
       "requesttype": {
-        "label": "Request source | Request sources"
+        "label": "Source de la demande | Sources de la demande"
       },
       "validationtemplate": {
-        "label": "Approval template | Approval templates"
+        "label": "Gabarit de validation | Gabarits de validation"
       },
       "approvalstep": {
-        "label": "Approval step | Approval steps"
+        "label": "Étape de validation | Étapes de validation"
       },
       "solutiontemplate": {
-        "label": "Solution template | Solution templates"
+        "label": "Gabarit de solution | Gabarits de solution"
       },
       "tasktemplate": {
-        "label": "Task template | Tasks templates"
+        "label": "Gabarit de tâche | Gabarits de tâche"
       }
     },
     "component": {
-      "label": "Component | Components"
+      "label": "Composant | Composants"
     },
     "notification": {
       "label": "Notification | Notifications"
@@ -798,215 +898,312 @@
       "label": "Webhook | Webhooks"
     },
     "servicelevel": {
-      "label": "Service level | Service levels"
+      "label": "Niveau de service | Niveaux de service"
     },
     "setting": {
-      "menu_label": "Settings"
+      "menu_label": "Paramètres"
     },
     "fieldunicity": {
-      "label": "Field unicity rule | Field unicity rules"
+      "label": "Règle d'unicité des champs | Règles d'unicité des champs"
     },
     "crontask": {
-      "label": "Automatic action | Automatic actions"
+      "label": "Action automatique | Actions automatiques"
     },
     "authentication": {
-      "menu_label": "Authentication"
+      "menu_label": "Authentification"
     },
     "oauthclient": {
-      "label": "OAuth client | OAuth clients"
+      "label": "Client OAuth | Clients OAuth"
     },
     "mailcollector": {
-      "label": "Receiver | Receivers"
+      "label": "Collecteur | Collecteurs"
     },
     "link": {
-      "label": "External link | External links"
+      "label": "Lien externe | Liens externes"
     },
     "plugin": {
       "label": "Plugin | Plugins"
     },
     "dropdowns": {
-      "location": "Location | Locations",
-      "network": "Network | Networks"
+      "location": "Lieu | Lieux",
+      "network": "Réseau | Réseaux"
     },
     "slm": {
       "label": "SLM | SLMs"
     },
     "field_unicity": {
-      "label": "Field unicity | Field unicities"
+      "label": "Unicité des champs | Unicités des champs"
     },
     "externallink": {
-      "label": "External link | External links"
+      "label": "Lien externe | Liens externes"
     },
     "manuallink": {
-      "label": "Manual link | Manual links"
+      "label": "Lien manuel | Liens manuels"
     },
     "automaticaction": {
-      "label": "Automatic action | Automatic actions"
+      "label": "Action automatique | Actions automatiques"
     },
     "emailcollector": {
-      "label": "Email collector | Email collectors"
+      "label": "Collecteur de courriels | Collecteurs de courriels"
     }
   },
   "charts": {
-    "save_as_image": "Save as image",
-    "download_data": "Download data",
-    "default_a11y_caption": "Chart data",
-    "default_a11y_y_axis_label": "Label"
+    "save_as_image": "Enregistrer en tant qu'image",
+    "download_data": "Télécharger les données",
+    "default_a11y_caption": "Données du graphique",
+    "default_a11y_y_axis_label": "Libellé"
   },
   "fileupload": {
-    "drag_and_drop": "Drag and drop files here to attach"
+    "drag_and_drop": "Glissez-déposez des fichiers ici pour les joindre"
   },
   "button": {
-    "save": "Save"
+    "save": "Enregistrer"
   },
   "user": {
-    "unknown": "Unknown User",
+    "unknown": "Utilisateur inconnu",
     "fields": {
-      "title": "Title",
-      "category": "Category",
-      "email": "Email",
-      "phone": "Phone",
-      "phone2": "Phone 2",
+      "title": "Titre",
+      "category": "Catégorie",
+      "email": "Courriel",
+      "phone": "Téléphone",
+      "phone2": "Téléphone 2",
       "mobile": "Mobile"
     }
   },
   "knowbase": {
     "article": {
-      "label": "KB Article | KB Articles"
+      "label": "Article de la base de connaissances | Articles de la base de connaissances"
     }
   },
   "dropdowns": {
     "location": {
-      "label": "Location | Locations"
+      "label": "Lieu | Lieux"
     },
     "item_status": {
-      "label": "Item status | Item statuses"
+      "label": "Statut d'élément | Statuts d'élément"
     },
     "manufacturer": {
-      "label": "Manufacturer | Manufacturers"
+      "label": "Fabricant | Fabricants"
     },
     "denylist": {
-      "label": "Denylist | Denylists"
+      "label": "Liste de refus | Listes de refus"
     },
     "denied_mail_content": {
-      "label": "Denied mail content | Denied mail contents"
+      "label": "Contenu de courriel refusé | Contenus de courriel refusés"
     }
   },
   "kanban": {
     "add": {
-      "bulk_title": "Bulk add {type}",
-      "title": "Add {type}",
-      "bulk_list": "One item per line"
+      "bulk_title": "Ajout en masse : {type}",
+      "title": "Ajouter : {type}",
+      "bulk_list": "Un élément par ligne"
     },
     "card": {
-      "confirm_purge": "Are you sure you want to permanently delete \"{name}\"?",
-      "confirm_delete": "Are you sure you want to delete \"{name}\"?",
-      "goto": "Go to",
-      "move_to": "Move to",
-      "milestone": "Milestone",
-      "actions": "Item actions",
-      "subproject_of": "Subproject of {name}",
-      "subtask_of": "Subtask of {name}",
-      "tasks_complete": "{done} / {total} tasks complete",
-      "percent_done": "Percent done",
-      "planned_end_date": "Planned end date",
-      "more_team_members": "Show {count} more team members",
-      "deleted": "Deleted",
-      "status": "Status",
-      "open_full_form": "Open full form"
+      "confirm_purge": "Êtes-vous sûr de vouloir supprimer définitivement « {name} » ?",
+      "confirm_delete": "Êtes-vous sûr de vouloir supprimer « {name} » ?",
+      "goto": "Aller à",
+      "move_to": "Déplacer vers",
+      "milestone": "Jalon",
+      "actions": "Actions sur l'élément",
+      "subproject_of": "Sous-projet de {name}",
+      "subtask_of": "Sous-tâche de {name}",
+      "tasks_complete": "{done} / {total} tâches terminées",
+      "percent_done": "Pourcentage effectué",
+      "planned_end_date": "Date de fin prévue",
+      "more_team_members": "Afficher {count} autres membres de l'équipe",
+      "deleted": "Supprimé",
+      "status": "Statut",
+      "open_full_form": "Ouvrir le formulaire complet"
     },
     "team": {
-      "users": "Users",
-      "groups": "Groups",
-      "suppliers": "Suppliers",
+      "users": "Utilisateurs",
+      "groups": "Groupes",
+      "suppliers": "Fournisseurs",
       "contacts": "Contacts",
-      "title": "Team",
-      "empty": "No team members",
-      "remove": "Remove {name} from the team",
-      "add": "Add team members",
-      "member_type": "Member type",
-      "search": "Search",
-      "member": "Member"
+      "title": "Équipe",
+      "empty": "Aucun membre dans l'équipe",
+      "remove": "Retirer {name} de l'équipe",
+      "add": "Ajouter des membres à l'équipe",
+      "member_type": "Type de membre",
+      "search": "Rechercher",
+      "member": "Membre"
     },
     "column": {
-      "bulk_add": "Bulk add",
-      "hide": "Hide column",
-      "expand": "Expand column {name}",
-      "collapse": "Collapse column {name}",
-      "count": "{count} items",
-      "add": "Add item",
-      "more": "More actions",
-      "drop_only": "Drop items here",
-      "empty": "No items"
+      "bulk_add": "Ajout en masse",
+      "hide": "Masquer la colonne",
+      "expand": "Développer la colonne {name}",
+      "collapse": "Réduire la colonne {name}",
+      "count": "{count} éléments",
+      "add": "Ajouter un élément",
+      "more": "Plus d'actions",
+      "drop_only": "Déposez les éléments ici",
+      "empty": "Aucun élément"
     },
     "columns": {
-      "search": "Search columns",
-      "list": "Columns",
-      "none": "No columns found",
-      "create": "Create status"
+      "search": "Rechercher des colonnes",
+      "list": "Colonnes",
+      "none": "Aucune colonne trouvée",
+      "create": "Créer un statut"
     },
     "filter": {
-      "label": "Filter items",
-      "placeholder": "Filter… (Ex: title:foo team:jane !type:ProjectTask)",
-      "help": "Filter help",
+      "label": "Filtrer les éléments",
+      "placeholder": "Filtrer… (Ex : title:foo team:jane !type:ProjectTask)",
+      "help": "Aide sur les filtres",
       "exclusion": "Exclusion",
-      "regex": "Regular expression",
-      "help_text": "Type text to filter by title, or use the tags below. Values with spaces must be quoted.",
-      "help_exclusion": "Exclude items matching the filter",
-      "help_regex": "Match using a regular expression",
-      "invalid_regex": "The regular expression you entered is invalid. Please check it and try again.",
-      "title": "Filter items by their title",
-      "type": "Filter items by their type",
-      "milestone": "Filter items by their milestone status",
-      "content": "Filter items by their content",
-      "deleted": "Filter items by their deletion status",
-      "team": "Filter items by their team members",
-      "user": "Filter items by user team members",
-      "group": "Filter items by group team members",
-      "supplier": "Filter items by supplier team members",
-      "contact": "Filter items by contact team members"
+      "regex": "Expression régulière",
+      "help_text": "Saisissez du texte pour filtrer par titre, ou utilisez les balises ci-dessous. Les valeurs contenant des espaces doivent être entre guillemets.",
+      "help_exclusion": "Exclure les éléments correspondant au filtre",
+      "help_regex": "Rechercher à l'aide d'une expression régulière",
+      "invalid_regex": "L'expression régulière saisie n'est pas valide. Veuillez la vérifier et réessayer.",
+      "title": "Filtrer les éléments par titre",
+      "type": "Filtrer les éléments par type",
+      "milestone": "Filtrer les éléments par statut de jalon",
+      "content": "Filtrer les éléments par contenu",
+      "deleted": "Filtrer les éléments par statut de suppression",
+      "team": "Filtrer les éléments par membres de l'équipe",
+      "user": "Filtrer les éléments par utilisateurs membres de l'équipe",
+      "group": "Filtrer les éléments par groupes membres de l'équipe",
+      "supplier": "Filtrer les éléments par fournisseurs membres de l'équipe",
+      "contact": "Filtrer les éléments par contacts membres de l'équipe"
     },
     "global": {
       "name": "Global"
     },
     "toolbar": {
-      "reset_view": "Reset view",
-      "reset_view_confirm": "Reset the column visibility, order and card positions of this Kanban to the default?",
-      "reset": "Reset",
-      "board": "Kanban board",
-      "columns": "Columns",
-      "hidden_columns": "{count} hidden columns",
-      "refresh": "Refresh",
-      "other_actions": "Other actions"
+      "reset_view": "Réinitialiser la vue",
+      "reset_view_confirm": "Rétablir la visibilité des colonnes, leur ordre et la position des cartes de ce Kanban par défaut ?",
+      "reset": "Réinitialiser",
+      "board": "Tableau Kanban",
+      "columns": "Colonnes",
+      "hidden_columns": "{count} colonnes masquées",
+      "refresh": "Actualiser",
+      "other_actions": "Autres actions"
     },
-    "title": "Kanban: {name}",
+    "title": "Kanban : {name}",
     "error": {
-      "loading": "An error occurred while loading the items in this Kanban.",
-      "refresh": "Failed to refresh the Kanban.",
-      "view_save_title": "Kanban view not saved",
-      "view_save": "Your changes to the Kanban view could not be saved.",
-      "move_card": "Failed to move the item. You may not have permission to update it.",
-      "add_item": "Failed to add the item.",
-      "delete_item": "Failed to delete the item.",
-      "restore_item": "Failed to restore the item.",
-      "add_team_member": "Failed to add one or more team members.",
-      "remove_team_member": "Failed to remove the team member.",
-      "create_column": "Failed to create the column."
+      "loading": "Une erreur s'est produite lors du chargement des éléments de ce Kanban.",
+      "refresh": "Échec de l'actualisation du Kanban.",
+      "view_save_title": "Vue Kanban non enregistrée",
+      "view_save": "Vos modifications de la vue Kanban n'ont pas pu être enregistrées.",
+      "move_card": "Échec du déplacement de l'élément. Vous n'avez peut-être pas le droit de le modifier.",
+      "add_item": "Échec de l'ajout de l'élément.",
+      "delete_item": "Échec de la suppression de l'élément.",
+      "restore_item": "Échec de la restauration de l'élément.",
+      "add_team_member": "Échec de l'ajout d'un ou plusieurs membres de l'équipe.",
+      "remove_team_member": "Échec du retrait du membre de l'équipe.",
+      "create_column": "Échec de la création de la colonne."
     },
-    "empty": "There are no columns added to this Kanban yet.",
+    "empty": "Aucune colonne n'a encore été ajoutée à ce Kanban.",
     "bulk_add": {
-      "title": "Bulk add",
-      "partial": "{added} of {total} items were added.",
-      "success": "{added} items were added."
+      "title": "Ajout en masse",
+      "partial": "{added} éléments sur {total} ont été ajoutés.",
+      "success": "{added} éléments ont été ajoutés."
     },
     "project": {
       "kanban": "Kanban",
-      "nostatus": "No status",
-      "project": "Project",
-      "task": "Project task"
+      "nostatus": "Aucun statut",
+      "project": "Projet",
+      "task": "Tâche de projet"
     }
   },
   "error": {
-    "error": "Error"
+    "error": "Erreur",
+    "try_again": "Veuillez réessayer plus tard."
+  },
+  "fields": {
+    "_common": {
+      "id": {
+        "_label": "ID"
+      },
+      "name": {
+        "_label": "Nom"
+      },
+      "completename": {
+        "_label": "Nom complet"
+      },
+      "comment": {
+        "_label": "Commentaires"
+      },
+      "content": {
+        "_label": "Description"
+      },
+      "entity": {
+        "_label": "Entité"
+      },
+      "is_recursive": {
+        "_label": "Entités enfants"
+      },
+      "location": {
+        "_label": "Lieu"
+      },
+      "category": {
+        "_label": "Catégorie"
+      },
+      "type": {
+        "_label": "Type"
+      },
+      "status": {
+        "_label": "Statut"
+      },
+      "manufacturer": {
+        "_label": "Fabricant"
+      },
+      "model": {
+        "_label": "Modèle"
+      },
+      "serial": {
+        "_label": "Numéro de série"
+      },
+      "otherserial": {
+        "_label": "Numéro d'inventaire"
+      },
+      "user": {
+        "_label": "Utilisateur"
+      },
+      "group": {
+        "_label": "Groupe"
+      },
+      "user_tech": {
+        "_label": "Technicien responsable"
+      },
+      "group_tech": {
+        "_label": "Groupe responsable"
+      },
+      "date": {
+        "_label": "Date"
+      },
+      "date_creation": {
+        "_label": "Date de création"
+      },
+      "date_mod": {
+        "_label": "Dernière modification"
+      }
+    },
+    "_itil": {
+      "date": {
+        "_label": "Date d'ouverture"
+      },
+      "user_recipient": {
+        "_label": "Rédacteur"
+      },
+      "user_editor": {
+        "_label": "Dernière modification par"
+      }
+    },
+    "Ticket": {
+      "name": {
+        "_label": "Titre"
+      }
+    },
+    "Change": {
+      "name": {
+        "_label": "Titre"
+      }
+    },
+    "Problem": {
+      "name": {
+        "_label": "Titre"
+      }
+    }
   }
 }

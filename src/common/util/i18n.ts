@@ -10,6 +10,8 @@ const supportedAppLocales = {
     'pt_BR': 'Português (Brasil)',
 }
 
+const defaultLocale = 'en_GB';
+
 const fallbackMap = {
     'en': 'en_GB',
     'fr': 'fr_FR',
@@ -26,9 +28,8 @@ const userLang = computed({
         const resolvedLocale = resolveLocale(value);
 
         // Dynamically load the new locale messages when the language changes
-        import(`../../../locales/${resolvedLocale}.json`)
-            .then(module => {
-                i18n.global.setLocaleMessage(resolvedLocale, module.default);
+        loadLocaleMessages(resolvedLocale)
+            .then(() => {
                 i18n.global.locale.value = resolvedLocale;
             })
             .catch(error => {
@@ -49,14 +50,53 @@ function resolveLocale(locale) {
     return fallbackMap[normalizedLocale] || fallbackMap[normalizedLocale.split('_')[0]] || fallbackMap['default'];
 }
 
+/**
+ * Recursively remove empty string messages.
+ * vue-i18n treats an empty string as a valid translation, which would prevent falling back to the
+ * fallback locale or the default message given in the code. Untranslated keys added by the extraction
+ * tooling are empty strings, so they are removed here to be treated as missing.
+ */
+type Messages = { [key: string]: unknown };
+
+function stripEmptyMessages(messages: Messages): Messages {
+    const result: Messages = {};
+    for (const [key, value] of Object.entries(messages)) {
+        if (value !== null && typeof value === 'object') {
+            const nested = stripEmptyMessages(value as Messages);
+            if (Object.keys(nested).length > 0) {
+                result[key] = nested;
+            }
+        } else if (value !== '') {
+            result[key] = value;
+        }
+    }
+    return result;
+}
+
+async function loadLocaleMessages(locale: string) {
+    if (Object.keys(i18n.global.getLocaleMessage(locale)).length > 0) {
+        return;
+    }
+    const messages = (await import(`../../../locales/${locale}.json`)).default;
+    i18n.global.setLocaleMessage(locale, stripEmptyMessages(messages));
+}
+
 const i18n = createI18n({
     legacy: false,
     locale: resolveLocale(currentLang.value),
+    fallbackLocale: defaultLocale,
     globalInjection: true,
+    // Missing translations are expected to fall back to the default locale or default message in the code
+    fallbackWarn: false,
+    missingWarn: false,
 });
 
 try {
-    i18n.global.setLocaleMessage(i18n.global.locale.value, (await import(`../../../locales/${i18n.global.locale.value}.json`)).default);
+    const initialLoads = [loadLocaleMessages(i18n.global.locale.value)];
+    if (i18n.global.locale.value !== defaultLocale) {
+        initialLoads.push(loadLocaleMessages(defaultLocale));
+    }
+    await Promise.all(initialLoads);
     // set html document lang attribute
     document.documentElement.lang = i18n.global.locale.value.replace('_', '-');
 } catch (error) {

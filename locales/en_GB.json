@@ -56,7 +56,9 @@
       "seconds_ago": "{count} seconds ago",
       "hours_ago": "{count} hours ago",
       "days_ago": "{count} days ago",
-      "minutes_ago": "{count} minutes ago"
+      "minutes_ago": "{count} minutes ago",
+      "weeks_ago": "",
+      "months_ago": ""
     },
     "date_range": "Date range",
     "close": "Close",
@@ -152,7 +154,9 @@
       "filter": "Search columns",
       "reset": "Reset to default"
     },
-    "configure_columns": "Configure columns"
+    "configure_columns": "Configure columns",
+    "search_error_subtitle": "",
+    "search_error_details": ""
   },
   "home": {
     "tab": {
@@ -718,7 +722,18 @@
       "sla_ttr_exceeded": "SLA Time to Resolve Exceeded",
       "ola_ttr_deadline": "OLA Time to Resolve Deadline",
       "ola_ttr_progress": "OLA Time to Resolve Deadline + Progress",
-      "ola_ttr_exceeded": "OLA Time to Resolve Exceeded"
+      "ola_ttr_exceeded": "OLA Time to Resolve Exceeded",
+      "actiontime": "",
+      "sla_tto": "",
+      "sla_ttr": "",
+      "ola_tto": "",
+      "ola_ttr": "",
+      "sla_level_ttr": "",
+      "ola_level_ttr": "",
+      "sla_waiting_duration": "",
+      "ola_waiting_duration": "",
+      "ola_ttr_begin_date": "",
+      "ola_tto_begin_date": ""
     },
     "task": {
       "fields": {
@@ -766,7 +781,21 @@
     },
     "approval_answer": {
       "label": "Approval Answer | Approval Answers"
-    }
+    },
+    "queues": {
+      "ticket": {
+        "default": "",
+        "triage": "",
+        "recent_solved": ""
+      },
+      "change": {
+        "default": ""
+      },
+      "problem": {
+        "default": ""
+      }
+    },
+    "show_queues": ""
   },
   "tools": {
     "menu_label": "Tools",
