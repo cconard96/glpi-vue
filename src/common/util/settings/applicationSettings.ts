@@ -12,7 +12,7 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             scope: 'global',
             category: 'application',
             name: 'url_base',
-            label: $t('settings.core.url_base.label', 'URL of the application'),
+            label: $t('settings.core.url_base.label', 'URL of the GLPI server'),
             keywords: $t('settings.core.url_base.keywords', ''),
             field: {
                 component: InputText,
@@ -29,7 +29,8 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             field: {
                 component: defineAsyncComponent(() => import('@/common/forms/RichTextEditor.vue')),
                 props: { enable_file_upload: false }
-            }
+            },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -41,7 +42,8 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             field: {
                 component: InputText,
                 props: { type: 'url' }
-            }
+            },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -53,7 +55,8 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             field: {
                 component: InputText,
                 props: { type: 'url' }
-            }
+            },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -65,7 +68,8 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             field: {
                 component: InputNumber,
                 props: { min: 0 }
-            }
+            },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -114,7 +118,8 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             field: {
                 component: InputNumber,
                 props: { min: 1, max: 200 },
-            }
+            },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -126,7 +131,8 @@ export function getApplicationSettings($t: ComposerTranslation): Array<Setting> 
             field: {
                 component: InputNumber,
                 props: { min: 1, max: 200 },
-            }
+            },
+            glpiWebOnly: true,
         },
     ];
 }

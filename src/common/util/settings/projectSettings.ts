@@ -14,7 +14,7 @@ export function getProjectSettings($t: ComposerTranslation): Array<Setting> {
             keywords: $t('settings.core.projecttask_unstarted_states_id.keywords', ''),
             field: {
                 component: FieldSelect,
-                props: { type: 'ProjectState', showClear: false },
+                props: { type: 'ProjectState', showClear: false, showEmptyValue: true },
             },
         },
         {
@@ -26,7 +26,7 @@ export function getProjectSettings($t: ComposerTranslation): Array<Setting> {
             keywords: $t('settings.core.projecttask_inprogress_states_id.keywords', ''),
             field: {
                 component: FieldSelect,
-                props: { type: 'ProjectState', showClear: false },
+                props: { type: 'ProjectState', showClear: false, showEmptyValue: true },
             },
         },
         {
@@ -38,7 +38,7 @@ export function getProjectSettings($t: ComposerTranslation): Array<Setting> {
             keywords: $t('settings.core.projecttask_completed_states_id.keywords', ''),
             field: {
                 component: FieldSelect,
-                props: { type: 'ProjectState', showClear: false },
+                props: { type: 'ProjectState', showClear: false, showEmptyValue: true },
             },
         },
     ];

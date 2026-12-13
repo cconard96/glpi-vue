@@ -37,16 +37,16 @@ export const settingCategories = {
         description: 'Default preferences for users, including language, theme, and notification settings',
         icon: 'ti ti-palette',
     },
-    'search': {
-        label: 'Search',
-        description: 'Search settings',
-        icon: 'ti ti-search',
-    },
-    'item_locks': {
-        label: 'Item locks',
-        description: 'Locking items when they are edited to prevent concurrent modifications',
-        icon: 'ti ti-lock',
-    },
+    // 'search': {
+    //     label: 'Search',
+    //     description: 'Search settings',
+    //     icon: 'ti ti-search',
+    // },
+    // 'item_locks': {
+    //     label: 'Item locks',
+    //     description: 'Locking items when they are edited to prevent concurrent modifications',
+    //     icon: 'ti ti-lock',
+    // },
     "projects": {
         label: 'Projects',
         description: 'Project management',
@@ -147,12 +147,15 @@ export interface Setting {
         component: Component,
         props: Record<string, any>,
         helpText?: string,
-    }
+    },
+    /** This setting only affects things in the official GLPI web interface, not this SPA frontend. In some cases GLPI web-only settings may be exposed if they are important and indirectly affect this frontend. */
+    glpiWebOnly?: boolean,
 }
 
 export function useSettings() {
     const { t: $t } = useI18n({ useScope: 'global' });
     const { doGraphQLRequest } = useApi();
+    const SHOW_GLPI_WEB_ONLY_SETTINGS = false;
 
     const allSettings: Array<Setting> = [
         ...getApplicationSettings($t),
@@ -164,7 +167,9 @@ export function useSettings() {
     ];
     const allSettingsForSearch = computed(() => {
         // add a 'key' property based on context, category and name to uniquely identify selections
-        return allSettings.map(setting => ({
+        return allSettings.filter((setting) => {
+            return SHOW_GLPI_WEB_ONLY_SETTINGS || !setting.glpiWebOnly;
+        }).map(setting => ({
             ...setting,
             key: `${setting.context}.${setting.category}.${setting.name}`,
             field: '', //Exclude field as the AutoComplete component doesn't handle nested objects well.
@@ -197,6 +202,9 @@ export function useSettings() {
 
     function getSettingDefinitions(context?: string, scope?: string, category?: string) {
         return allSettings.filter(setting => {
+            if (!SHOW_GLPI_WEB_ONLY_SETTINGS && setting.glpiWebOnly) {
+                return false;
+            }
             if (context && setting.context !== context) {
                 return false;
             }
