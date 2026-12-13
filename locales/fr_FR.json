@@ -1266,5 +1266,25 @@
     },
     "step_progress": "",
     "not_found": ""
+  },
+  "dashboard": {
+    "no_data_available": "",
+    "filters": {
+      "dates": "",
+      "dates_mod": "",
+      "itilcategory": "",
+      "location": "",
+      "manufacturer": "",
+      "requesttype": "",
+      "state": "",
+      "tickettype": "",
+      "group_requester": "",
+      "group_tech": "",
+      "user_tech": ""
+    },
+    "failed_to_save_filters": "",
+    "widget": {
+      "unsupported_widget": ""
+    }
   }
 }
