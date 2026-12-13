@@ -312,8 +312,13 @@ export const routes: RouteRecordRaw[] = [
             },
             {
                 name: 'Settings',
-                path: 'setup/settings',
+                path: 'setup/settings/:category(\\w+)?',
                 component: () => import('@/modules/setup/settings/SettingsView.vue'),
+                props: (route: RouteLocationNormalizedGeneric) => {
+                    return {
+                        category: route.params.category || undefined,
+                    };
+                },
                 meta: {
                     breadcrumbs: () => {
                         return [

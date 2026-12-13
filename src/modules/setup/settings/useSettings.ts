@@ -196,11 +196,6 @@ export function useSettings() {
     }
 
     function getSettingDefinitions(context?: string, scope?: string, category?: string) {
-        console.log({
-            context,
-            scope,
-            category,
-        });
         return allSettings.filter(setting => {
             if (context && setting.context !== context) {
                 return false;
