@@ -3,6 +3,7 @@ import { defineAsyncComponent } from "vue";
 import { RouteLocationNormalizedGeneric, RouteRecordRaw } from "vue-router";
 import { i18n } from "./i18n.ts"
 import { useSessionStore } from "@/common/useSessionStore.ts";
+import { getSettingsBreadcrumbs, getSettingsCategoryRoutes } from "@/modules/setup/settings/settingCategories.ts";
 
 function normalizeItemtype<T extends string>(itemtype: T): Capitalize<T> {
     return (itemtype.charAt(0).toUpperCase() + itemtype.slice(1)) as Capitalize<T>;
@@ -102,6 +103,22 @@ export const routes: RouteRecordRaw[] = [
                     },
                     breadcrumbActionsComponent: (route: RouteLocationNormalizedGeneric) => {
                         return getComponentModuleBreadcrumbActionsComponent('assistance');
+                    }
+                }
+            },
+            {
+                name: 'LDAPDashboard',
+                path: 'setup/settings/authentication/ldap',
+                alias: ['setup/ldapserver'],
+                component: () => import('@/modules/setup/ldap/LDAPDashboard.vue'),
+                meta: {
+                    breadcrumbs: () => {
+                        return [
+                            { label: getComponentModuleLabel('setup'), disabled: true },
+                            { label: 'Settings', route: `/setup/settings` },
+                            { label: 'Authentication', route: `/setup/settings/authentication` },
+                            { label: 'LDAP', route: `/setup/settings/authentication/ldap` },
+                        ];
                     }
                 }
             },
@@ -311,22 +328,28 @@ export const routes: RouteRecordRaw[] = [
                 component: () => import('@/modules/setup/plugins/PluginDirectory.vue'),
             },
             {
-                name: 'Settings',
-                path: 'setup/settings/:category(\\w+)?',
+                path: 'setup/settings',
                 component: () => import('@/modules/setup/settings/SettingsView.vue'),
-                props: (route: RouteLocationNormalizedGeneric) => {
-                    return {
-                        category: route.params.category || undefined,
-                    };
-                },
                 meta: {
-                    breadcrumbs: () => {
-                        return [
-                            { label: 'Setup', disabled: true },
-                            { label: 'Settings', route: `/setup/settings` },
-                        ];
-                    }
-                }
+                    // Inherited by all child routes (route meta is merged), so breadcrumbs follow the category hierarchy
+                    breadcrumbs: getSettingsBreadcrumbs,
+                },
+                children: [
+                    // Categories with their own route. Static paths rank above the generic route below.
+                    ...getSettingsCategoryRoutes(),
+                    {
+                        name: 'Settings',
+                        // Each segment is one level of the category path, e.g. /setup/settings/authentication/general
+                        path: ':category(\\w+)*',
+                        component: () => import('@/modules/setup/settings/SettingsCategoryContent.vue'),
+                        props: (route: RouteLocationNormalizedGeneric) => {
+                            const segments = ([] as string[]).concat(route.params.category ?? []);
+                            return {
+                                category: segments.length ? segments.join('.') : undefined,
+                            };
+                        },
+                    },
+                ],
             },
             {
                 name: 'GlobalProjectKanban',

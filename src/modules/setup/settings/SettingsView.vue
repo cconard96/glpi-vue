@@ -1,52 +1,51 @@
 <script setup lang="ts">
-    import { useDeviceCapabilities } from "@/common/useDeviceCapabilities.ts";
-    import { onMounted, ref, useId } from "vue";
-    import Button from '@cjdevstudios/bumblevue/button';
+    import { computed, onMounted, onUnmounted, useId } from "vue";
     import AutoComplete from '@cjdevstudios/bumblevue/autocomplete';
     import InputGroup from '@cjdevstudios/bumblevue/inputgroup';
     import InputGroupAddon from '@cjdevstudios/bumblevue/inputgroupaddon';
-    import DynamicSettingsForm from "./DynamicSettingsForm.vue";
-    import { useSettings, settingCategories, Setting } from "./useSettings.ts";
+    import ProgressSpinner from '@cjdevstudios/bumblevue/progressspinner';
+    import { useSettings, SearchableSetting, getActiveCategoryPath, getCategory, getCategoryLabelPath } from "./useSettings.ts";
     import { useI18n } from "vue-i18n";
-    import { useRouter } from "vue-router";
+    import { RouterView, useRoute } from "vue-router";
 
-    const props = defineProps<{
-        /** The category of settings to display. If not provided, the settings menu will be displayed. */
-        category?: string,
-    }>();
+    /*
+     * Shell of the Settings view (search and header). The content is rendered by child routes:
+     * either the generic category view (sub-category cards or settings form) or a route defined by the category itself.
+     * Navigating up the hierarchy is done with the breadcrumbs (see getSettingsBreadcrumbs).
+     */
 
     const { t: $t } = useI18n();
-    const { isMobileScreenSize } = useDeviceCapabilities();
-    //const router = useRouter();
-    const { searchQuery, filteredSettings } = useSettings();
-    const activeTab = ref(props.category ?? null);
+    const { searchQuery, filteredSettings, gotoSetting: gotoSearchResult } = useSettings();
+    const route = useRoute();
+
+    const activeCategoryPath = computed(() => getActiveCategoryPath(route));
+    const activeCategory = computed(() => activeCategoryPath.value ? getCategory(activeCategoryPath.value) : null);
+
     // noinspection JSDeprecatedSymbols
     /** * On Mac, show '⌘' instead of 'Ctrl' for the search shortcut. */
     const searchModifier = navigator.platform.toUpperCase().includes('MAC') ? '⌘' : 'Ctrl';
     const searchInputID = useId();
-    const router = useRouter();
 
-    onMounted(() => {
-        document.title = $t('setup.setting.menu_label', 'Settings');
-        function handleKeyDown(event: KeyboardEvent) {
-            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-                event.preventDefault();
-                const searchInput = document.getElementById(searchInputID) as HTMLInputElement;
-                if (searchInput) {
-                    searchInput.focus();
-                }
+    function handleKeyDown(event: KeyboardEvent) {
+        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
+            const searchInput = document.getElementById(searchInputID) as HTMLInputElement;
+            if (searchInput) {
+                searchInput.focus();
             }
         }
+    }
+    onMounted(() => {
+        document.title = $t('setup.setting.menu_label', 'Settings');
         window.addEventListener('keydown', handleKeyDown);
     });
+    onUnmounted(() => {
+        window.removeEventListener('keydown', handleKeyDown);
+    });
 
-    function gotoSetting(setting: Setting|null) {
+    function onSearchSelect(setting: SearchableSetting) {
         searchQuery.value = '';
-        if (setting) {
-            router.push({name: 'Settings', params: {category: setting.category}});
-        } else {
-            router.push({name: 'Settings'});
-        }
+        gotoSearchResult(setting);
     }
 </script>
 
@@ -56,11 +55,11 @@
             <div class="flex flex-row-reverse mb-2 basis-auto">
                 <InputGroup>
                     <AutoComplete :inputId="searchInputID" placeholder="Search all settings"
-                                  v-model="searchQuery" :suggestions="filteredSettings" :delay="150" optionLabel="label" @optionSelect="gotoSetting($event.value)">
+                                  v-model="searchQuery" :suggestions="filteredSettings" :delay="150" optionLabel="label" @optionSelect="onSearchSelect($event.value)">
                         <template #option="{option}">
                             <div v-tooltip.bottom="option.label" class="p-2 hover:bg-primary/10 rounded cursor-pointer">
                                 <div class="font-semibold">
-                                    {{ settingCategories[option.category].label }} > {{ option.label }}
+                                    {{ getCategoryLabelPath(option.category) }} > {{ option.label }}
                                 </div>
                                 <div class="text-sm text-muted-color">
                                     {{ option?.description }}
@@ -73,44 +72,27 @@
                     </InputGroupAddon>
                 </InputGroup>
             </div>
-            <div class="flex flex-col h-full p-2">
-                <template v-if="activeTab === null">
-                    <h1 class="text-heading-1 mb-2">Settings</h1>
-                    <div v-if="isMobileScreenSize" class="grid grid-cols-1 gap-2 overflow-auto px-2">
-                        <div v-for="(category, categoryKey) in settingCategories" :key="categoryKey" class="p-4 border rounded-lg shadow-sm select-none cursor-pointer border-surface-600" role="button" @click="gotoSetting({category: categoryKey})">
-                            <div class="flex justify-between">
-                                <h2 class="text-heading-2">
-                                    <i v-if="category.icon" :class="`${category.icon} me-2`"></i>
-                                    {{ category.label }}
-                                </h2>
-                                <Button icon="ti ti-chevron-right" variant="text" size="small" aria-label="Go to settings"
-                                        class="p-0" :pt:icon="{class: 'text-2xl'}"></Button>
+            <div class="flex flex-col h-full min-h-0 p-2">
+                <div class="mb-4">
+                    <h1 class="text-heading-1 mb-2">
+                        <template v-if="activeCategory">
+                            <i v-if="activeCategory.icon" :class="`${activeCategory.icon} me-2`"></i>
+                            {{ activeCategory.label }}
+                        </template>
+                        <template v-else-if="activeCategoryPath === null">Settings</template>
+                        <template v-else>Unknown category</template>
+                    </h1>
+                </div>
+                <RouterView v-slot="{ Component }">
+                    <Suspense>
+                        <component :is="Component" :key="route.path" class="min-h-0" />
+                        <template #fallback>
+                            <div class="flex justify-center items-center h-full w-full">
+                                <ProgressSpinner />
                             </div>
-                            <div v-if="category.description" class="text-muted-color">{{ category.description }}</div>
-                        </div>
-                    </div>
-                    <div v-else class="grid grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-4 overflow-auto px-2">
-                        <div v-for="(category, categoryKey) in settingCategories" :key="categoryKey" class="p-4 border rounded-lg shadow-sm select-none cursor-pointer border-surface-600" role="button" @click="gotoSetting({category: categoryKey})">
-                            <h2 class="text-heading-2">
-                                <i v-if="category.icon" :class="`${category.icon} me-2`"></i>
-                                {{ category.label }}
-                            </h2>
-                            <div v-if="category.description" class="text-muted-color">{{ category.description }}</div>
-                        </div>
-                    </div>
-                </template>
-                <template v-else>
-                    <div class="mb-4">
-                        <Button icon="ti ti-arrow-left" label="Back to settings" class="mb-2" @click="gotoSetting(null)"></Button>
-                        <h1 class="text-heading-1 mb-2">
-                            <i v-if="settingCategories[activeTab].icon" :class="`${settingCategories[activeTab].icon} me-2`"></i>
-                            {{ settingCategories[activeTab].label }}
-                        </h1>
-                    </div>
-                    <div class="overflow-auto px-2">
-                        <DynamicSettingsForm context="core" scope="global" :category="activeTab"></DynamicSettingsForm>
-                    </div>
-                </template>
+                        </template>
+                    </Suspense>
+                </RouterView>
             </div>
         </div>
     </section>
