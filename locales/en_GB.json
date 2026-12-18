@@ -252,7 +252,7 @@
         "keywords": ""
       },
       "url_base": {
-        "label": "URL of the application",
+        "label": "URL of the GLPI server",
         "keywords": ""
       },
       "text_login": {

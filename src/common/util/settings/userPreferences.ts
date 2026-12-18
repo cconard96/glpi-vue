@@ -1,6 +1,7 @@
 import type { ComposerTranslation } from "vue-i18n";
 import Checkbox from '@cjdevstudios/bumblevue/checkbox';
 import InputNumber from '@cjdevstudios/bumblevue/inputnumber';
+import ColorPicker from '@cjdevstudios/bumblevue/colorpicker';
 import { Setting } from "@/modules/setup/settings/useSettings.ts";
 import FieldSelect from "@/common/forms/FieldSelect.vue";
 
@@ -141,6 +142,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: FieldSelect,
                 props: {options: languages, optionLabel: 'label', optionValue: 'value'},
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -160,6 +162,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                     optionLabel: 'label', optionValue: 'value'
                 },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -178,6 +181,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                     optionLabel: 'label', optionValue: 'value'
                 },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -199,6 +203,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                     optionLabel: 'label', optionValue: 'value'
                 },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -228,6 +233,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -240,6 +246,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -252,6 +259,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -336,6 +344,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.csv_delimiter.label', 'CSV delimiter'),
             keywords: $t('settings.core.csv_delimiter.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -348,6 +357,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: FieldSelect,
                 props: {options: coreThemes, optionLabel: 'label', optionValue: 'value'},
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -357,6 +367,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.page_layout.label', 'Page layout'),
             keywords: $t('settings.core.page_layout.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -366,6 +377,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.richtext_layout.label', 'Rich text field layout'),
             keywords: $t('settings.core.richtext_layout.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -378,6 +390,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -387,6 +400,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.timezone.label', 'Timezone'),
             keywords: $t('settings.core.timezone.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -396,6 +410,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.default_central_tab.label', 'Default homepage tab'),
             keywords: $t('settings.core.default_central_tab.keywords', 'central'),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -405,6 +420,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.timeline_order.label', 'Timeline order'),
             keywords: $t('settings.core.timeline_order.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -417,6 +433,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -429,6 +446,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -453,6 +471,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -474,6 +493,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.default_requesttypes_id.label', 'Request sources by default'),
             keywords: $t('settings.core.default_requesttypes_id.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -483,6 +503,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.task_state.label', 'Tasks state by default'),
             keywords: $t('settings.core.task_state.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -492,6 +513,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.planned_task_state.label', 'Planned tasks state by default'),
             keywords: $t('settings.core.planned_task_state.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -501,6 +523,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.refresh_views.label', 'Automatically refresh data (tickets list, project kanban) in minutes.'),
             keywords: $t('settings.core.refresh_views.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -558,6 +581,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.timeline_action_btn_layout.label', 'Action button layout'),
             keywords: $t('settings.core.timeline_action_btn_layout.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -567,6 +591,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.timeline_date_format.label', 'Timeline date display'),
             keywords: $t('settings.core.timeline_date_format.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -575,7 +600,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'priority_1',
             label: $t('settings.core.priority_1.label', 'Very low priority color'),
             keywords: $t('settings.core.priority_1.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -584,7 +612,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'priority_2',
             label: $t('settings.core.priority_2.label', 'Low priority color'),
             keywords: $t('settings.core.priority_2.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -593,7 +624,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'priority_3',
             label: $t('settings.core.priority_3.label', 'Medium priority color'),
             keywords: $t('settings.core.priority_3.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -602,7 +636,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'priority_4',
             label: $t('settings.core.priority_4.label', 'High priority color'),
             keywords: $t('settings.core.priority_4.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -611,7 +648,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'priority_5',
             label: $t('settings.core.priority_5.label', 'Very high priority color'),
             keywords: $t('settings.core.priority_5.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -620,7 +660,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'priority_6',
             label: $t('settings.core.priority_6.label', 'Major priority color'),
             keywords: $t('settings.core.priority_6.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -629,7 +672,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'duedateok_color',
             label: $t('settings.core.duedateok_color.label', 'Due date OK color'),
             keywords: $t('settings.core.duedateok_color.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -638,7 +684,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'duedatewarning_color',
             label: $t('settings.core.duedatewarning_color.label', 'Due date warning color'),
             keywords: $t('settings.core.duedatewarning_color.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -648,6 +697,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.duedatewarning_less.label', 'Warning state threshold'),
             keywords: $t('settings.core.duedatewarning_less.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -656,7 +706,10 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             name: 'duedatecritical_color',
             label: $t('settings.core.duedatecritical_color.label', 'Due date critical color'),
             keywords: $t('settings.core.duedatecritical_color.keywords', ''),
-            field: {},
+            field: {
+                component: ColorPicker,
+                props: {},
+            },
         },
         {
             context: 'core',
@@ -666,6 +719,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.duedatecritical_less.label', 'Critical state threshold'),
             keywords: $t('settings.core.duedatecritical_less.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -675,6 +729,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.default_dashboard_central.label', 'Central dashboard'),
             keywords: $t('settings.core.default_dashboard_central.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -684,6 +739,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.default_dashboard_assets.label', 'Assets dashboard'),
             keywords: $t('settings.core.default_dashboard_assets.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -693,6 +749,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.default_dashboard_helpdesk.label', 'Assistance dashboard'),
             keywords: $t('settings.core.default_dashboard_helpdesk.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -702,6 +759,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.default_dashboard_mini_ticket.label', 'Mini tickets dashboard'),
             keywords: $t('settings.core.default_dashboard_mini_ticket.keywords', ''),
             field: {},
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -723,6 +781,7 @@ export function getUserPreferencesSettings($t: ComposerTranslation): Array<Setti
             label: $t('settings.core.toast_location.label', 'Toast location'),
             keywords: $t('settings.core.toast_location.keywords', 'popup notifications'),
             field: {},
+            glpiWebOnly: true,
         },
     ];
 }

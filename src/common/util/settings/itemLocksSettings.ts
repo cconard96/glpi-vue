@@ -16,6 +16,7 @@ export function getItemLocksSettings($t: ComposerTranslation): Array<Setting> {
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -28,6 +29,7 @@ export function getItemLocksSettings($t: ComposerTranslation): Array<Setting> {
                 component: FieldSelect,
                 props: { type: 'Profile', showClear: false },
             },
+            glpiWebOnly: true,
         },
     ];
 }
