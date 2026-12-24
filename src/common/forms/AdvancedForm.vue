@@ -2,7 +2,7 @@
     import { Form, FormSubmitEvent } from "@cjdevstudios/bumblevue-forms";
     import { FormResolverOptions } from "@cjdevstudios/bumblevue-forms/form";
     import { useOpenAPIForm } from "@/common/useOpenAPIForm.ts";
-    import { computed } from "vue";
+    import { computed, useTemplateRef, watch } from "vue";
     import { useApi } from "@/common/api/useApi.ts";
     import { SchemaName } from "@/types";
 
@@ -11,13 +11,15 @@
         initialValues: Record<string, any>;
         resolver?: (e: FormResolverOptions) => Promise<Record<string, any>> | Record<string, any> | undefined;
     }>();
-    defineEmits<{
+    const emit = defineEmits<{
         (e: 'submit', event: FormSubmitEvent): void;
+        (e: 'stateChanged', state: Record<string, any>): void;
     }>();
 
     const { getComponentSchema } = useApi();
     const schema = await getComponentSchema(props.schemaName);
     const { resolveFields } = useOpenAPIForm(schema);
+    const formRef = useTemplateRef<typeof Form>('formRef');
 
     const formattedInitialValues = computed(() => {
         const formatted_data = { ...props.initialValues };
@@ -29,10 +31,14 @@
         }
         return formatted_data;
     });
+
+    watch(() => formRef.value?.states, (states) => {
+        emit('stateChanged', states);
+    }, { deep: true });
 </script>
 
 <template>
-    <Form v-bind="$props" :initialValues="formattedInitialValues" :resolver="resolver ?? resolveFields" @submit="$emit('submit', $event)">
+    <Form ref="formRef" v-bind="$props" :initialValues="formattedInitialValues" :resolver="resolver ?? resolveFields" @submit="$emit('submit', $event)">
         <slot></slot>
     </Form>
 </template>

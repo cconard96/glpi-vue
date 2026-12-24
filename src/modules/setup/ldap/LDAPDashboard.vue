@@ -6,6 +6,7 @@
     import { useApi } from "@/common/api/useApi.ts";
     import { ref } from "vue";
     import { useI18n } from "vue-i18n";
+    import { RouterLink } from "vue-router";
 
     const layout = ref('grid');
     const { doGraphQLRequest } = useApi();
@@ -107,7 +108,9 @@
                                        :title="directory.is_default ? defaultDirLabel : notDefaultDirLabel"
                                        :aria-label="directory.is_default ? defaultDirLabel : notDefaultDirLabel"
                                     ></i>
-                                    <span class="text-xl font-semibold mb-2">{{ directory.name }}</span>
+                                    <RouterLink :to="`/setup/settings/authentication/ldap/${directory.id}`" class="text-xl font-semibold mb-2">
+                                        {{ directory.name }}
+                                    </RouterLink>
                                 </div>
                                 <Tag :value="directory.connection_type.label"
                                      class="mb-2 select-none"

@@ -70,6 +70,7 @@
       "item_deletion": "Are you sure you want to delete this {itemType}?",
       "item_deletion_title": "Danger Zone"
     },
+    "save": "Save",
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",

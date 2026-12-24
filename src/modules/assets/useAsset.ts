@@ -6,7 +6,7 @@ import type { components } from "../../../data/hlapiv2_schema";
 import { useRouter } from "vue-router";
 import type { ToastServiceMethods } from "@cjdevstudios/bumblevue";
 import { useI18n } from "vue-i18n";
-import { GLPIItem, GLPIItemType, getDefaultRightChecks } from "@/common/useBaseItem.ts";
+import { GLPIItem, GLPIItemType, getDefaultRightChecks, getEmptyItem as getBaseEmptyItem, loadItem as loadBaseItem } from "@/common/useBaseItem.ts";
 
 export enum AssetCapabilities {
     HasType = 'hasType',
@@ -208,52 +208,15 @@ const builtinAssets: Map<AssetType, AssetDefinition> = new Map([
 
 type AssetSchema<T extends AssetType> = GLPIItem<T>;
 
-const { getComponentSchema, doApiRequest, doGraphQLRequest, getCompleteFieldsRequestForSchema } = useApi();
+const { getComponentSchema, doApiRequest } = useApi();
 const router = useRouter();
 
 export function loadItem<T extends AssetType>(asset_type: T, id: number, fields: string[] = []): Promise<Ref<AssetSchema<T>>> {
-    return getComponentSchema(asset_type).then(schema => {
-        const fields_to_query = fields.length > 0 ? fields.join(' ') : getCompleteFieldsRequestForSchema(schema.properties);
-        return doGraphQLRequest(`
-            query {
-                ${asset_type}(id: ${id}) {
-                    ${fields_to_query}
-                }
-            }
-        `).then((response) => {
-            // @ts-ignore
-            return ref(response.data[asset_type][0] satisfies AssetSchema<T>);
-        });
-    });
+    return loadBaseItem<T>(asset_type, id, fields);
 }
 
 export function getEmptyItem<T extends AssetType>(asset_type: T): Promise<Ref<AssetSchema<T>>> {
-    return getComponentSchema(asset_type).then(schema => {
-        const props = {};
-        if (schema && schema.properties) {
-            for (const [key, prop] of Object.entries(schema.properties)) {
-                // If name ends with '.id' and only contains a single '.', it's likely an item dropdown
-                const is_item_dropdown = key.endsWith('.id') && (key.match(/\./g) || []).length === 1;
-                const field_name = is_item_dropdown ? key.slice(0, -3) : key;
-                if (!is_item_dropdown && key.includes('.')) {
-                    // Ignore other nested properties for now
-                    continue;
-                }
-                props[field_name] = prop;
-            }
-        }
-        return props;
-    }).then((props: Record<string, object>) => {
-        const new_item = {};
-        for (const [key, prop] of Object.entries(props)) {
-            if ('default' in prop) {
-                new_item[key] = prop.default;
-            } else {
-                new_item[key] = null;
-            }
-        }
-        return ref(new_item) as Ref<AssetSchema<T>>;
-    });
+    return getBaseEmptyItem<T>(asset_type);
 }
 
 export const getDefinition = <T extends AssetType>(asset_type: T): AssetDefinition => {

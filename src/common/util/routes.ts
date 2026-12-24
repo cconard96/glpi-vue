@@ -123,6 +123,28 @@ export const routes: RouteRecordRaw[] = [
                 }
             },
             {
+                name: 'LDAPForm',
+                path: 'setup/settings/authentication/ldap/:id(\\d+)',
+                alias: ['setup/ldapserver/:id(\\d+)'],
+                component: () => import('@/modules/setup/ldap/LDAPItemView.vue'),
+                props: (route: RouteLocationNormalizedGeneric) => {
+                    const id = parseInt(route.params.id as string);
+                    return {
+                        id: isNaN(id) ? null : id,
+                    };
+                },
+                meta: {
+                    breadcrumbs: () => {
+                        return [
+                            { label: getComponentModuleLabel('setup'), disabled: true },
+                            { label: 'Settings', route: `/setup/settings` },
+                            { label: 'Authentication', route: `/setup/settings/authentication` },
+                            { label: 'LDAP', route: `/setup/settings/authentication/ldap` },
+                        ];
+                    }
+                }
+            },
+            {
                 name: 'Search',
                 path: `:component_module(${allModulesPattern})/:itemtype(${itemtypePattern})`,
                 component: () => import('@/common/search/SearchComponent.vue'),
