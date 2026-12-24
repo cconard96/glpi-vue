@@ -11,11 +11,11 @@
 
 <template>
     <div class="text-lg flex justify-between p-2 w-full">
-        <RouterLink :to="{ name: 'Search', params: $route.params}"
-                    :title="$t('item_form.back_to_search', 'Back to search results')"
-                    :aria-label="$t('item_form.back_to_search', 'Back to search results')">
-            <i class="ti ti-list-search"></i>
-        </RouterLink>
+<!--        <RouterLink :to="{ name: 'Search', params: $route.params}"-->
+<!--                    :title="$t('item_form.back_to_search', 'Back to search results')"-->
+<!--                    :aria-label="$t('item_form.back_to_search', 'Back to search results')">-->
+<!--            <i class="ti ti-list-search"></i>-->
+<!--        </RouterLink>-->
         <header>
             <h1>
                 <i :class="`${itemDefinition.icon} mr-2`"></i>

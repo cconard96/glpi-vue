@@ -1,7 +1,9 @@
 export const primeVuePassthrough = {
     dialog: {
-        root: {
-            class: 'w-5/10 h-8/10'
+        root: (options) => {
+            if (options.attrs?.class !== 'p-confirmdialog') {
+                return {class: 'w-5/10 h-8/10'};
+            }
         },
         content: {
             class: 'h-full'

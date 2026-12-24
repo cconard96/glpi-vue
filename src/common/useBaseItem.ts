@@ -1,11 +1,13 @@
 import {type components} from "../../data/hlapiv2_schema";
-import { Ref } from "vue";
+import { ref, Ref } from "vue";
 import { BaseItemDefinition } from "@/types";
 import { getAllDefinitions as getAllAssetDefinitions } from "@/modules/assets/useAsset.ts";
 import { getAllDefinitions as getAllAssistanceDefinitions } from "@/modules/assistance/timeline/useAssistanceItem.ts";
 import { getAllDefinitions as getAllDropdownDefinitions } from "@/modules/setup/dropdowns/useDropdowns.ts";
 import { BaseRights, useSessionStore } from "@/common/useSessionStore.ts";
-import { useI18n } from "vue-i18n";
+import { i18n } from "@/common/util/i18n.ts";
+import { useApi } from "@/common/api/useApi.ts";
+import { useConfirm } from "@cjdevstudios/bumblevue/useconfirm";
 
 const { hasRight, hasEntityAccessForItem } = useSessionStore();
 
@@ -29,6 +31,84 @@ export function getDefaultRightChecks<T extends GLPIItemType>(rightname: string)
     }
 }
 
+export function getEmptyItem<T extends GLPIItemType>(schemaName: T): Promise<Ref<GLPIItem<T>>> {
+    const { getComponentSchema } = useApi();
+    return getComponentSchema(schemaName).then(schema => {
+        const props = {};
+        if (schema && schema.properties) {
+            for (const [key, prop] of Object.entries(schema.properties)) {
+                // If name ends with '.id' and only contains a single '.', it's likely an item dropdown
+                const is_item_dropdown = key.endsWith('.id') && (key.match(/\./g) || []).length === 1;
+                const field_name = is_item_dropdown ? key.slice(0, -3) : key;
+                if (!is_item_dropdown && key.includes('.')) {
+                    // Ignore other nested properties for now
+                    continue;
+                }
+                props[field_name] = prop;
+            }
+        }
+        return props;
+    }).then((props: Record<string, object>) => {
+        const new_item = {};
+        for (const [key, prop] of Object.entries(props)) {
+            if ('default' in prop) {
+                new_item[key] = prop.default;
+            } else {
+                new_item[key] = null;
+            }
+        }
+        return ref(new_item) as Ref<GLPIItem<T>>;
+    });
+}
+
+export function loadItem<T extends GLPIItemType>(schemaName: T, id: number, fields: string[] = []): Promise<Ref<GLPIItem<T>>> {
+    const { getComponentSchema, doGraphQLRequest, getCompleteFieldsRequestForSchema } = useApi();
+    return getComponentSchema(schemaName).then(schema => {
+        const fields_to_query = fields.length > 0 ? fields.join(' ') : getCompleteFieldsRequestForSchema(schema.properties);
+        return doGraphQLRequest(`
+            query {
+                ${schemaName}(id: ${id}) {
+                    ${fields_to_query}
+                }
+            }
+        `).then((response) => {
+            // @ts-ignore
+            return ref(response.data[schemaName][0] satisfies GLPIItem<T>);
+        });
+    });
+}
+
+export function purgeItem<T extends GLPIItemType>(definition: BaseItemDefinition<T>, id: number, confirm: ReturnType<typeof useConfirm> = null): Promise<boolean> {
+    const { doApiRequest } = useApi();
+    const $t = i18n.global.t;
+
+    const doPurge = () => {
+        return doApiRequest(definition.restEndpoint, {
+            method: 'DELETE',
+            data: {
+                id: id,
+                force: true,
+            }
+        }).then(() => true).catch(() => false);
+    }
+
+    return new Promise((resolve) => {
+        if (!confirm) {
+            doPurge().then(resolve);
+        } else {
+            confirm.require({
+                message: `Are you sure you want to permanently delete this item? This action cannot be undone.`,
+                header: $t('common.confirm.item_deletion_title', 'Danger Zone'),
+                icon: 'ti ti-circle-x',
+                rejectProps: { label: $t('common.cancel', 'Cancel'), severity: 'secondary', outlined: true },
+                acceptProps: { label: $t('common.purge', 'Delete permanently'), severity: 'danger' },
+                accept: () => doPurge().then(resolve),
+                reject: () => resolve(false),
+            });
+        }
+    });
+}
+
 /**
  * A composable providing some common properties and methods for some commonly used types of items.
  * Not every type of item is supported. If an item type may be linked alongside other types of items, such as associated items in a ticket, then it should be supported here.
@@ -37,7 +117,7 @@ export function getDefaultRightChecks<T extends GLPIItemType>(rightname: string)
  * @todo Should this be expanded to cover more?
  * @todo If not expanding, are all of the currently supported types needed to be here?
  */
-export function useBaseItem<T extends GLPIItemType>(itemtype: T, item: Ref<GLPIItem<T>>) {
+export function useBaseItem<T extends GLPIItemType>(itemtype: T, item: Ref<GLPIItem<T>>): useBaseItem<T> {
     const { t: $t } = useI18n();
 
     const itemDefinitions: Map<GLPIItemType, BaseItemDefinition<GLPIItemType>> = new Map({

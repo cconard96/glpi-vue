@@ -29,6 +29,7 @@ export function getSecuritySettings($t: ComposerTranslation): Array<Setting> {
                 component: FieldSelect,
                 props: {options: rememberMeDurations, optionLabel: 'label', optionValue: 'value'},
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -41,6 +42,7 @@ export function getSecuritySettings($t: ComposerTranslation): Array<Setting> {
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -53,6 +55,7 @@ export function getSecuritySettings($t: ComposerTranslation): Array<Setting> {
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -135,7 +138,7 @@ export function getSecuritySettings($t: ComposerTranslation): Array<Setting> {
             keywords: $t('settings.core.password_expiration_delay.keywords', ''),
             field: {
                 component: InputNumber,
-                props: { min: 15, max: 365, step: 5 },
+                props: { min: -1, max: 365, step: 5 },
             },
         },
         {
@@ -147,7 +150,7 @@ export function getSecuritySettings($t: ComposerTranslation): Array<Setting> {
             keywords: $t('settings.core.password_expiration_notice.keywords', ''),
             field: {
                 component: InputNumber,
-                props: { min: 0, max: 30 },
+                props: { min: -1, max: 30 },
             },
         },
         {
@@ -159,7 +162,7 @@ export function getSecuritySettings($t: ComposerTranslation): Array<Setting> {
             keywords: $t('settings.core.password_expiration_lock_delay.keywords', ''),
             field: {
                 component: InputNumber,
-                props: { min: 0, max: 30 },
+                props: { min: -1, max: 30 },
             },
         },
         {

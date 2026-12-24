@@ -356,7 +356,7 @@ export const useMainMenu = () => {
                         default: 'Notification | Notifications',
                     }),
                     icon: "ti ti-bell",
-                    route: "/setup/notification"
+                    route: "/setup/settings/notification"
                 },
                 {
                     label: $t('setup.webhook.label', 99, {
@@ -382,7 +382,7 @@ export const useMainMenu = () => {
                         default: 'Field unicity rule | Field unicity rules',
                     }),
                     icon: "ti ti-fingerprint",
-                    route: "/setup/fieldunicity"
+                    route: "/setup/settings/field_unicity"
                 },
                 {
                     label: $t('setup.crontask.label', 99, {
@@ -394,7 +394,7 @@ export const useMainMenu = () => {
                 {
                     label: $t('setup.authentication.menu_label', 'Authentication'),
                     icon: "ti ti-login",
-                    route: "/setup/authentication"
+                    route: "/setup/settings/authentication"
                 },
                 {
                     label: $t('setup.oauthclient.label', 99, {

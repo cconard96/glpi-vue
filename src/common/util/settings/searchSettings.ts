@@ -25,6 +25,7 @@ export function getSearchSettings($t: ComposerTranslation): Array<Setting> {
                     optionValue: 'value'
                 },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -37,6 +38,7 @@ export function getSearchSettings($t: ComposerTranslation): Array<Setting> {
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -49,6 +51,7 @@ export function getSearchSettings($t: ComposerTranslation): Array<Setting> {
                 component: Checkbox,
                 props: { binary: true, trueValue: '1', falseValue: '0' },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -61,6 +64,7 @@ export function getSearchSettings($t: ComposerTranslation): Array<Setting> {
                 component: InputNumber,
                 props: { min: 5, max: 200 },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -73,6 +77,7 @@ export function getSearchSettings($t: ComposerTranslation): Array<Setting> {
                 component: InputNumber,
                 props: { min: 50, step: 50 },
             },
+            glpiWebOnly: true,
         },
         {
             context: 'core',
@@ -85,6 +90,7 @@ export function getSearchSettings($t: ComposerTranslation): Array<Setting> {
                 component: InputNumber,
                 props: { step: 5, max: 80 },
             },
+            glpiWebOnly: true,
         },
     ];
 }
