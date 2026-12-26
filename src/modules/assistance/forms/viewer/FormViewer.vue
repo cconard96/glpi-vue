@@ -6,9 +6,11 @@
     import { computed, nextTick, provide, ref, useTemplateRef } from "vue";
     import { useI18n } from "vue-i18n";
     import FormSection from "@/modules/assistance/forms/viewer/FormSection.vue";
+    import FormSubmissionResult from "@/modules/assistance/forms/viewer/FormSubmissionResult.vue";
+    import { getAnswersFromValues, getInitialValues, loadForm } from "@/modules/assistance/forms/viewer/useFormRenderer";
     import {
-        buildAnswersPayload, FormSubmissionNotSupportedError, getAnswersFromValues, getInitialValues, loadForm, submitFormAnswers,
-    } from "@/modules/assistance/forms/viewer/useFormRenderer";
+        InvalidAnswersError, submitFormAnswers, type AnswerError, type FormSubmission,
+    } from "@/modules/assistance/forms/viewer/formSubmission";
     import {
         createLabelRegistry, FormRendererContextKey, questionFieldName,
     } from "@/modules/assistance/forms/viewer/formRendererContext";
@@ -61,14 +63,27 @@
         registerLabels: labels.register,
     });
 
+    /** Errors returned by the server with the rejected answers. They apply until the answer is changed or submitted again. */
+    let serverErrors: Array<AnswerError & { answer: string }> = [];
+
+    /** Add the errors of the server to the errors of the fields that are still visible and unchanged */
+    function addServerErrors(errors: Record<string, Array<{ message: string }>>, current_answers: FormAnswers) {
+        for (const { question_id, message, answer } of serverErrors) {
+            const field = questionFieldName({ id: question_id });
+            if (visibility.value.questions[question_id] !== false && !errors[field] && JSON.stringify(current_answers[question_id]) === answer) {
+                errors[field] = [{ message }];
+            }
+        }
+        return errors;
+    }
+
     const resolver = ({ values }: { values: Record<string, unknown> }) => {
         if (!form) {
             return { values, errors: {} };
         }
-        return {
-            values,
-            errors: validateAnswers(form, getAnswersFromValues(form, values), visibility.value, $t, { resolveLabel: labels.resolve }),
-        };
+        const current_answers = getAnswersFromValues(form, values);
+        const errors = validateAnswers(form, current_answers, visibility.value, $t, { resolveLabel: labels.resolve });
+        return { values, errors: addServerErrors(errors, current_answers) };
     };
 
     const isStepByStep = computed(() => form?.render_layout === 'step_by_step' && form.sections.length > 1);
@@ -82,6 +97,7 @@
 
     const canSubmit = computed(() => visibility.value.form && (!isStepByStep.value || nextSectionIndex.value === undefined));
     const isSubmitting = ref(false);
+    const submission = ref<FormSubmission | null>(null);
     const isChangingSection = ref(false);
 
     function isSectionDisplayed(index: number) {
@@ -164,11 +180,13 @@
         }
     }
 
-    async function validateAndSubmit() {
+    /**
+     * Validate the whole form and show the first error
+     */
+    async function validateForm(): Promise<boolean> {
         if (!form) {
-            return;
+            return false;
         }
-        // The validation done by the form before the submit event may have used an outdated visibility
         const { errors } = await formRef.value.validate();
         const hasErrors = (fields: string[]) => fields.some((field) => (errors?.[field] ?? []).length > 0);
         if (hasErrors(form.sections.flatMap(getSectionFields))) {
@@ -180,29 +198,47 @@
                 }
             }
             await scrollToFirstError();
+            return false;
+        }
+        return true;
+    }
+
+    async function validateAndSubmit() {
+        // The validation done by the form before the submit event may have used an outdated visibility
+        serverErrors = [];
+        if (!form || !await validateForm()) {
             return;
         }
 
         try {
-            await submitFormAnswers(buildAnswersPayload(form, answers.value, visibility.value.questions));
+            submission.value = await submitFormAnswers(form, answers.value);
+            window.scrollTo({ top: 0 });
         } catch (error) {
-            if (error instanceof FormSubmissionNotSupportedError) {
-                toast.add({
-                    severity: 'warn',
-                    summary: $t('form.submit.not_supported.title', 'Not available'),
-                    detail: $t('form.submit.not_supported.detail', 'Submitting forms is not supported yet.'),
-                    life: 5000,
-                });
-            } else {
-                toast.add({ severity: 'error', summary: $t('form.submit.error', 'An error occurred while submitting the form'), life: 5000 });
-            }
+            await showSubmissionError(error);
         }
+    }
+
+    async function showSubmissionError(error: unknown) {
+        const errors = error instanceof InvalidAnswersError ? error.errors : [];
+        serverErrors = errors.map((entry) => ({ ...entry, answer: JSON.stringify(answers.value[entry.question_id]) }));
+        if (errors.length && !await validateForm()) {
+            return;
+        }
+        // No field can display the error
+        toast.add({
+            severity: 'error',
+            summary: $t('form.submit.error', 'An error occurred while submitting the form'),
+            detail: errors.map(({ question_name, message }) => `${question_name}: ${message}`).join('\n') || undefined,
+            life: 5000,
+        });
     }
 </script>
 
 <template>
-    <section class="form-viewer flex justify-center">
-        <div v-if="form" class="mt-4 w-full max-w-4xl flex flex-col gap-4">
+    <section class="form-viewer flex justify-center overflow-y-auto">
+        <FormSubmissionResult v-if="submission" :submission="submission"></FormSubmissionResult>
+        <!-- Only hidden after the submission, as unmounting the form would reset the answers and evaluate the visibility again -->
+        <div v-if="form" v-show="!submission" class="mt-4 w-full max-w-4xl flex flex-col gap-4">
             <header>
                 <h1 class="text-heading-1">{{ form.name }}</h1>
                 <div v-if="form.form_description" class="form-description" v-dompurify-html="form.form_description"></div>

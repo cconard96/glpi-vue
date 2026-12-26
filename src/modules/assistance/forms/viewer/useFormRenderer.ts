@@ -76,7 +76,8 @@ export function getEnabledActorTypes(question: RenderedQuestion): ActorItemtype[
  */
 export function toAnswer(question: RenderedQuestion, value: unknown): unknown {
     if (question.type_name === 'QuestionTypeItem' || question.type_name === 'QuestionTypeItemDropdown') {
-        return { itemtype: question.extra_data.itemtype ?? null, items_id: value ?? -1 };
+        const itemtype = question.extra_data.itemtype;
+        return itemtype ? { itemtype, items_id: value ?? -1 } : null;
     }
     return value;
 }
@@ -243,22 +244,6 @@ export function getQuestionRows(section: RenderedSection): RenderedQuestion[][] 
         .map(([, questions]) => questions.sort((a, b) => (a.horizontal_rank ?? 0) - (b.horizontal_rank ?? 0)));
 }
 
-/**
- * Build the answers payload to submit, excluding questions hidden by conditions (like `AnswersHandler::removeUnusedAnswers`)
- */
-export function buildAnswersPayload(form: RenderedForm, answers: FormAnswers, visible_questions: Record<number, boolean>) {
-    const payload: Record<number, unknown> = {};
-    for (const section of form.sections) {
-        for (const question of section.questions) {
-            if (visible_questions[question.id] === false) {
-                continue;
-            }
-            payload[question.id] = answers[question.id] ?? null;
-        }
-    }
-    return { forms_id: form.id, answers: payload };
-}
-
 export async function loadForm(form_id: number): Promise<RenderedForm | null> {
     const { doGraphQLRequest } = useApi();
     const result = await doGraphQLRequest(`
@@ -278,20 +263,4 @@ export async function loadForm(form_id: number): Promise<RenderedForm | null> {
     `);
     const form = (result as any)?.data?.Form?.[0];
     return form ? toRenderedForm(form) : null;
-}
-
-export class FormSubmissionNotSupportedError extends Error {
-    constructor() {
-        super('Submitting form answers is not supported by the API yet');
-        this.name = 'FormSubmissionNotSupportedError';
-    }
-}
-
-/**
- * Submit the answers of a form.
- * TODO The HL API does not provide an endpoint to submit form answers yet (the official UI uses the session-based `POST /Form/SubmitAnswers` route).
- */
-export async function submitFormAnswers(payload: ReturnType<typeof buildAnswersPayload>): Promise<never> {
-    void payload;
-    throw new FormSubmissionNotSupportedError();
 }

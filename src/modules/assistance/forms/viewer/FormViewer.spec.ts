@@ -3,9 +3,11 @@ import { page } from 'vitest/browser';
 import { http, HttpResponse } from 'msw';
 import ToastService from '@cjdevstudios/bumblevue/toastservice';
 import VueDOMPurifyHTML from 'vue-dompurify-html';
+import { createMemoryHistory, createRouter } from 'vue-router';
 import FormViewer from './FormViewer.vue';
-import { buildAnswersPayload, getInitialValue, getAnswersFromValues, getInitialValues, toRenderedForm } from './useFormRenderer';
+import { getInitialValue, getAnswersFromValues, getInitialValues, toRenderedForm } from './useFormRenderer';
 import { validateAnswers } from './formValidation';
+import { getSubmittedAnswers } from './formSubmission';
 import { getConditionSourceQuestions, isInitialVisibilityUnreliable, parseFormVisibility, toApiAnswers } from './formVisibility';
 import { renderAsync } from '@tests/utils.ts';
 import { mswServer, startMockServer, stopMockServer } from '@tests/request-mocks.ts';
@@ -130,12 +132,21 @@ describe('Form renderer helpers', () => {
             .toEqual({ answers_4: [{ message: 'Please enter a valid email' }] });
     });
 
-    test('hidden questions are excluded from the payload', () => {
-        const answers = getAnswersFromValues(form, { ...getInitialValues(form), answers_1: 'John', answers_3: 3 });
-        expect(buildAnswersPayload(form, answers, form.initial_visibility!.questions)).toEqual({
-            forms_id: 1,
-            answers: { 1: 'John', 2: 'b', 4: '' },
-        });
+    test('unanswered and file questions are left out of the submission', () => {
+        const with_other_types = toRenderedForm({ ...apiForm, sections: [{ ...apiForm.sections[0], questions: [
+            apiQuestion(1, 'QuestionTypeShortText', 'Text'),
+            apiQuestion(2, 'QuestionTypeRadio', 'Radio', { extra_data: JSON.stringify({ options: { a: 'A' } }) }),
+            apiQuestion(3, 'QuestionTypeFile', 'File'),
+            apiQuestion(4, 'QuestionTypeItemDropdown', 'Location', { extra_data: JSON.stringify({ itemtype: 'Location' }) }),
+            apiQuestion(5, 'QuestionTypeItem', 'Not configured'),
+            apiQuestion(6, 'QuestionTypeRequester', 'Requester', { extra_data: JSON.stringify({ is_multiple_actors: true }) }),
+        ] }] });
+        const answers = getAnswersFromValues(with_other_types, { ...getInitialValues(with_other_types), answers_3: ['a.png'], answers_6: ['users_id-2'] });
+        expect(getSubmittedAnswers(with_other_types, answers)).toEqual([
+            { id: 1, value: '' },
+            { id: 4, value: '{"itemtype":"Location","items_id":-1}' },
+            { id: 6, value: '["users_id-2"]' },
+        ]);
     });
 
     test('only the questions used by conditions are sent, unless the form has comments', () => {
@@ -195,10 +206,33 @@ describe('FormViewer', () => {
     });
 
     async function renderViewer() {
+        const component = { template: '<div/>' };
+        const router = createRouter({ history: createMemoryHistory(), routes: [
+            { path: '/', component },
+            { name: 'ITILTimeline', path: '/assistance/:itemtype(ticket|change|problem)/:id', component },
+        ] });
         return renderAsync(FormViewer, {
             props: { form_id: 1 },
-            global: { plugins: [ToastService, VueDOMPurifyHTML] },
+            global: { plugins: [ToastService, VueDOMPurifyHTML, router] },
         });
+    }
+
+    /** Bodies of the submissions */
+    let submissions: any[] = [];
+
+    function mockSubmission(respond: () => Response) {
+        submissions = [];
+        mswServer.use(http.post(`${import.meta.env.VITE_GLPI_URL}/api.php/Form/1/Answers`, async ({ request }) => {
+            submissions.push(await request.json());
+            return respond();
+        }));
+    }
+
+    async function fillAndSubmit() {
+        await page.getByLabelText('Your name').fill('John');
+        await page.getByRole('button', { name: 'Continue' }).click();
+        await page.getByLabelText('Contact email').fill('john@example.com');
+        await page.getByRole('button', { name: 'Submit' }).click();
     }
 
     test('applies visibility conditions', async () => {
@@ -270,5 +304,67 @@ describe('FormViewer', () => {
         await page.getByRole('button', { name: 'Back' }).click();
         await expect.element(page.getByText('Step 1 of 2')).toBeVisible();
         await expect.element(page.getByLabelText('Your name')).toHaveValue('John');
+    });
+
+    test('submits the answers and links to the created items', async () => {
+        mockSubmission(() => HttpResponse.json({ id: 5, created_items: [
+            { itemtype: 'Ticket', id: 42, name: 'New laptop' },
+            { itemtype: 'GlpiPlugin\\Foo\\Bar', id: 3, name: 'Plugin item' },
+        ] }, { status: 201 }));
+        await renderViewer();
+        await fillAndSubmit();
+
+        await expect.element(page.getByRole('heading', { name: 'Your form has been submitted' })).toHaveFocus();
+        await expect.element(page.getByRole('link', { name: 'New laptop (#42)' })).toHaveAttribute('href', '/assistance/ticket/42');
+        await expect.element(page.getByText('Plugin item (#3)')).toBeVisible();
+        await expect.element(page.getByText('Contact email')).not.toBeVisible();
+        expect(submissions).toEqual([{ answers: [
+            { id: 1, value: 'John' }, { id: 2, value: 'b' }, { id: 4, value: 'john@example.com' },
+        ] }]);
+        // The form is not evaluated again once submitted
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        expect(visibility_requests).toEqual([]);
+    });
+
+    test('errors of the server are shown on the fields until they are changed', async () => {
+        mockSubmission(() => HttpResponse.json({ status: 'ERROR_INVALID_PARAMETER', title: 'Invalid', detail: [
+            { question_id: 1, question_name: 'Your name', message: 'Rejected by the server' },
+        ] }, { status: 400 }));
+        await renderViewer();
+        await fillAndSubmit();
+
+        // The first section with an error is shown
+        await expect.element(page.getByText('Step 1 of 2')).toBeVisible();
+        await expect.element(page.getByText('Rejected by the server')).toBeVisible();
+
+        await page.getByLabelText('Your name').fill('Jane');
+        await expect.element(page.getByText('Rejected by the server')).not.toBeInTheDocument();
+
+        mockSubmission(() => HttpResponse.json({ id: 5, created_items: [] }, { status: 201 }));
+        await page.getByRole('button', { name: 'Continue' }).click();
+        await page.getByRole('button', { name: 'Submit' }).click();
+        await expect.element(page.getByRole('heading', { name: 'Your form has been submitted' })).toBeVisible();
+        expect(submissions[0].answers[0]).toEqual({ id: 1, value: 'Jane' });
+    });
+
+    test('the form can be submitted again after a server failure', async () => {
+        mockSubmission(() => new HttpResponse(null, { status: 500 }));
+        await renderViewer();
+        await fillAndSubmit();
+        await expect.poll(() => submissions.length).toBe(1);
+        await expect.element(page.getByLabelText('Contact email')).toHaveValue('john@example.com');
+
+        mockSubmission(() => HttpResponse.json({ id: 5, created_items: [] }, { status: 201 }));
+        await page.getByRole('button', { name: 'Submit' }).click();
+        await expect.element(page.getByRole('heading', { name: 'Your form has been submitted' })).toBeVisible();
+    });
+
+    test('file questions are disabled', async () => {
+        const form = structuredClone(apiForm);
+        form.sections[0].questions.push(apiQuestion(5, 'QuestionTypeFile', 'Attachment'));
+        mswServer.use(http.post(`${import.meta.env.VITE_GLPI_URL}/api.php/GraphQL`, () => HttpResponse.json({ data: { Form: [form] } })));
+        const { container } = await renderViewer();
+        await expect.element(page.getByText('Files cannot be submitted here yet.')).toBeVisible();
+        expect(container.querySelector<HTMLInputElement>('input[type=file]')!.disabled).toBe(true);
     });
 });

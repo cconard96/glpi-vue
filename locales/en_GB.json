@@ -1227,6 +1227,10 @@
   },
   "form": {
     "questions": {
+      "file": {
+        "unsupported": "",
+        "unsupported_mandatory": ""
+      },
       "item": {
         "unsupported_itemtype": "",
         "category": {
@@ -1263,10 +1267,7 @@
       "email": ""
     },
     "submit": {
-      "not_supported": {
-        "title": "",
-        "detail": ""
-      },
+      "success": "",
       "error": ""
     },
     "visibility": {

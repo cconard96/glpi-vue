@@ -1258,10 +1258,6 @@
       "email": ""
     },
     "submit": {
-      "not_supported": {
-        "title": "",
-        "detail": ""
-      },
       "error": ""
     },
     "step_progress": "",
