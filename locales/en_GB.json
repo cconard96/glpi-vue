@@ -774,6 +774,11 @@
       "answer_status": "{status}",
       "fields": {
         "status_date": "Status date"
+      },
+      "status": {
+        "refused": "Refused",
+        "approved": "Approved",
+        "solved": "Solved"
       }
     },
     "document": {
@@ -1262,6 +1267,9 @@
         "title": "",
         "detail": ""
       },
+      "error": ""
+    },
+    "visibility": {
       "error": ""
     },
     "step_progress": "",

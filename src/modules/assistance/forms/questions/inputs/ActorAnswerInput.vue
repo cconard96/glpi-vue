@@ -87,7 +87,7 @@
     // Load the default actors so they are displayed with their names
     loadKeys(selectedKeys.value);
 
-    // Register the actor names so conditions based on the actors names can be evaluated
+    // Register the actor names so validation conditions based on the actors names can be evaluated
     watch(options, (current) => {
         context?.registerLabels(props.questionId, current
             .map((option) => [toAnswerKey(option.key), getLabel(option)] as [string | null, string])

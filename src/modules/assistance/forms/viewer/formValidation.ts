@@ -1,11 +1,11 @@
-import { FormConditionEngine } from '../conditions/engine';
-import { getValueTransformer, isEmptyAnswer } from '../conditions/handlers';
+import { getValueTransformer, isEmptyAnswer } from '../conditions/answerValues';
 import { ValidationStrategy, ValueOperator } from '../conditions/operators';
+import { getFailedValidationConditions } from '../conditions/validation';
 import { questionFieldName } from './formRendererContext';
 import { getAnswersFromValues } from './useFormRenderer';
 
 export { getAnswersFromValues };
-import type { AnswerLabelResolver, ConditionData, FormAnswers, RenderedForm, RenderedQuestion } from '../types';
+import type { AnswerLabelResolver, ConditionData, FormAnswers, FormVisibility, RenderedForm, RenderedQuestion } from '../types';
 
 /**
  * Translation function with the vue-i18n signatures used in this project: `$t(key, fallback)` or `$t(key, named, fallback)`
@@ -86,11 +86,10 @@ export function getValidationErrorMessage(strategy: ValidationStrategy, conditio
 export function validateAnswers(
     form: RenderedForm,
     answers: FormAnswers,
+    visibility: FormVisibility,
     $t: Translate,
     options: { resolveLabel?: AnswerLabelResolver; fields?: string[] } = {},
 ): Record<string, Array<{ message: string }>> {
-    const engine = new FormConditionEngine({ form, answers, resolveLabel: options.resolveLabel });
-    const visibility = engine.computeVisibility();
     const errors: Record<string, Array<{ message: string }>> = {};
 
     for (const section of form.sections) {
@@ -110,7 +109,7 @@ export function validateAnswers(
                 });
             } else if (!isAnswerEmpty(question, answer)) {
                 // Like GLPI, validation conditions are only checked for answered questions
-                for (const condition of engine.computeQuestionValidation(question)) {
+                for (const condition of getFailedValidationConditions(question, answer, options.resolveLabel)) {
                     field_errors.push({ message: getValidationErrorMessage(question.validation_strategy, condition, $t) });
                 }
                 if (question.type_name === 'QuestionTypeEmail' && (typeof answer !== 'string' || !EMAIL_REGEX.test(answer))) {

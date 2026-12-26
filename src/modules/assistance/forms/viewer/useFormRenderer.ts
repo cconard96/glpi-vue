@@ -1,6 +1,7 @@
 import { useApi } from '@/common/api/useApi';
-import { getQuestionTypeName } from '../conditions/handlers';
-import { parseConditions } from '../conditions/engine';
+import { getQuestionTypeName } from '../conditions/answerValues';
+import { parseConditions } from '../conditions/validation';
+import { FORM_VISIBILITY_FIELDS, parseFormVisibility } from './formVisibility';
 import { questionFieldName } from './formRendererContext';
 import type { ApiFormQuestion, ApiFormSection, FormAnswers, RenderedForm, RenderedQuestion, RenderedSection } from '../types';
 
@@ -192,6 +193,7 @@ export function toRenderedForm(form: Record<string, any>): RenderedForm {
         name: form.name ?? '',
         form_description: form.form_description ?? '',
         render_layout: form.render_layout === 'single_page' ? 'single_page' : 'step_by_step',
+        initial_visibility: parseFormVisibility(form.visibility),
         submit_button_visibility_strategy: form.submit_button_visibility_strategy ?? 'always_visible',
         submit_button_conditions: parseConditions(form.submit_button_conditions),
         sections: ((form.sections ?? []) as ApiFormSection[])
@@ -263,6 +265,7 @@ export async function loadForm(form_id: number): Promise<RenderedForm | null> {
         query {
             Form(filter: "id==${Number(form_id)}") {
                 id name form_description render_layout submit_button_visibility_strategy submit_button_conditions
+                visibility { ${FORM_VISIBILITY_FIELDS} }
                 sections {
                     id uuid name description rank visibility_strategy conditions
                     questions {

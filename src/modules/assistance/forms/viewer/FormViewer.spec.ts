@@ -6,7 +6,7 @@ import VueDOMPurifyHTML from 'vue-dompurify-html';
 import FormViewer from './FormViewer.vue';
 import { buildAnswersPayload, getInitialValue, getAnswersFromValues, getInitialValues, toRenderedForm } from './useFormRenderer';
 import { validateAnswers } from './formValidation';
-import { computeVisibility } from '../conditions/engine';
+import { getConditionSourceQuestions, isInitialVisibilityUnreliable, parseFormVisibility, toApiAnswers } from './formVisibility';
 import { renderAsync } from '@tests/utils.ts';
 import { mswServer, startMockServer, stopMockServer } from '@tests/request-mocks.ts';
 
@@ -32,6 +32,16 @@ function apiQuestion(id: number, type: string, name: string, overrides: Record<s
     };
 }
 
+/** Visibility as computed by the API: question 3 is only visible if "Yes" is selected in question 2 */
+function apiVisibility(show_question_3: boolean) {
+    return {
+        form_visibility: true,
+        sections_visibility: [{ id: 10, is_visible: true }, { id: 20, is_visible: true }],
+        questions_visibility: [1, 2, 3, 4].map((id) => ({ id, is_visible: id !== 3 || show_question_3 })),
+        comments_visibility: [] as Array<{ id: number, is_visible: boolean }>,
+    };
+}
+
 const apiForm = {
     id: 1,
     name: 'Request a laptop',
@@ -39,6 +49,7 @@ const apiForm = {
     render_layout: 'step_by_step',
     submit_button_visibility_strategy: 'always_visible',
     submit_button_conditions: '[]',
+    visibility: apiVisibility(false),
     sections: [
         {
             id: 10,
@@ -107,29 +118,73 @@ describe('Form renderer helpers', () => {
         const $t = (_key: string, named: any, fallback?: string) => (fallback ?? named).replace('{value}', named?.value ?? '');
         const answers = (values: Record<string, unknown>) => getAnswersFromValues(form, { ...getInitialValues(form), ...values });
 
-        expect(validateAnswers(form, answers({}), $t)).toEqual({ answers_1: [{ message: 'This field is mandatory' }] });
+        const hidden = parseFormVisibility(apiVisibility(false))!;
+        const visible = parseFormVisibility(apiVisibility(true))!;
+
+        expect(validateAnswers(form, answers({}), hidden, $t)).toEqual({ answers_1: [{ message: 'This field is mandatory' }] });
         // Hidden question: validation is skipped
-        expect(validateAnswers(form, answers({ answers_1: 'John', answers_3: 10 }), $t)).toEqual({});
-        expect(validateAnswers(form, answers({ answers_1: 'John', answers_2: 'a', answers_3: 10 }), $t))
+        expect(validateAnswers(form, answers({ answers_1: 'John', answers_3: 10 }), hidden, $t)).toEqual({});
+        expect(validateAnswers(form, answers({ answers_1: 'John', answers_2: 'a', answers_3: 10 }), visible, $t))
             .toEqual({ answers_3: [{ message: 'The value must be less than 5' }] });
-        expect(validateAnswers(form, answers({ answers_1: 'John', answers_4: 'not an email' }), $t))
+        expect(validateAnswers(form, answers({ answers_1: 'John', answers_4: 'not an email' }), hidden, $t))
             .toEqual({ answers_4: [{ message: 'Please enter a valid email' }] });
     });
 
     test('hidden questions are excluded from the payload', () => {
         const answers = getAnswersFromValues(form, { ...getInitialValues(form), answers_1: 'John', answers_3: 3 });
-        const visibility = computeVisibility({ form, answers });
-        expect(buildAnswersPayload(form, answers, visibility.questions)).toEqual({
+        expect(buildAnswersPayload(form, answers, form.initial_visibility!.questions)).toEqual({
             forms_id: 1,
             answers: { 1: 'John', 2: 'b', 4: '' },
         });
     });
+
+    test('only the questions used by conditions are sent, unless the form has comments', () => {
+        expect(getConditionSourceQuestions(form).map(({ id }) => id)).toEqual([2]);
+        const with_comment = toRenderedForm({ ...apiForm, visibility: { ...apiVisibility(false), comments_visibility: [{ id: 1, is_visible: true }] } });
+        expect(getConditionSourceQuestions(with_comment).map(({ id }) => id)).toEqual([1, 2, 3, 4]);
+    });
+
+    test('answers are encoded as strings for the API', () => {
+        const questions = form.sections.flatMap((section) => section.questions);
+        expect(toApiAnswers(questions, { 1: 'text', 2: ['a', 'b'], 3: 5, 4: { itemtype: 'Location', items_id: 3 } })).toEqual([
+            { id: 1, value: 'text' },
+            { id: 2, value: '["a","b"]' },
+            { id: 3, value: '5' },
+            { id: 4, value: '{"itemtype":"Location","items_id":3}' },
+        ]);
+        expect(toApiAnswers(questions, { 1: '', 2: [], 3: null })).toEqual([
+            { id: 1, value: '' }, { id: 2, value: null }, { id: 3, value: null }, { id: 4, value: null },
+        ]);
+    });
+
+    test('the initial visibility is not trusted for default values the API cannot evaluate', () => {
+        const [text] = form.sections[0].questions;
+        const actor = { ...text, id: 5, type_name: 'QuestionTypeRequester' };
+        const date = { ...text, id: 6, type_name: 'QuestionTypeDateTime', extra_data: { is_default_value_current_time: 1 } };
+        expect(isInitialVisibilityUnreliable([text], { 1: 'x' })).toBe(false);
+        expect(isInitialVisibilityUnreliable([actor], { 5: [] })).toBe(false);
+        expect(isInitialVisibilityUnreliable([actor], { 5: ['users_id-2'] })).toBe(true);
+        expect(isInitialVisibilityUnreliable([date], { 6: '2026-12-26' })).toBe(true);
+    });
 });
 
 describe('FormViewer', () => {
+    /** Bodies of the visibility requests */
+    let visibility_requests: any[] = [];
+
+    function mockVisibility(respond: (body: any) => Response | Promise<Response>) {
+        mswServer.use(http.post(`${import.meta.env.VITE_GLPI_URL}/api.php/Form/1/Visibility`, async ({ request }) => {
+            const body = await request.json();
+            visibility_requests.push(body);
+            return respond(body);
+        }));
+    }
+
     beforeEach(async () => {
+        visibility_requests = [];
         await startMockServer();
         mswServer.use(http.post(`${import.meta.env.VITE_GLPI_URL}/api.php/GraphQL`, () => HttpResponse.json({ data: { Form: [apiForm] } })));
+        mockVisibility((body) => HttpResponse.json(apiVisibility(body.answers[0].value === 'a')));
         // Valid token so API requests do not trigger a refresh/login
         localStorage.setItem('jwt', JSON.stringify({ access_token: 'TEST_ACCESS_TOKEN', refresh_token: 'TEST_REFRESH_TOKEN', expiration: Date.now() + 3600 * 1000 }));
     });
@@ -152,8 +207,48 @@ describe('FormViewer', () => {
         await expect.element(page.getByRole('radio', { name: 'No' })).toBeChecked();
         await expect.element(page.getByText('How many')).not.toBeVisible();
 
-        await page.getByRole('radio', { name: 'Yes' }).click();
+        // The initial state comes with the form
+        expect(visibility_requests).toEqual([]);
+
+        await page.getByText('Yes', { exact: true }).click();
         await expect.element(page.getByText('How many')).toBeVisible();
+        expect(visibility_requests).toEqual([{ answers: [{ id: 2, value: 'a' }] }]);
+    });
+
+    test('answers not used by conditions do not trigger an evaluation', async () => {
+        await renderViewer();
+        await page.getByLabelText('Your name').fill('John');
+        await new Promise((resolve) => setTimeout(resolve, 600));
+        expect(visibility_requests).toEqual([]);
+    });
+
+    test('continuing waits for the visibility of the current answers', async () => {
+        // Question 3 becomes visible with an invalid value, which must block the navigation
+        const form = structuredClone(apiForm);
+        form.sections[0].questions[2].default_value = '10' as any;
+        mswServer.use(http.post(`${import.meta.env.VITE_GLPI_URL}/api.php/GraphQL`, () => HttpResponse.json({ data: { Form: [form] } })));
+        await renderViewer();
+        await page.getByLabelText('Your name').fill('John');
+        await page.getByText('Yes', { exact: true }).click();
+        await page.getByRole('button', { name: 'Continue' }).click();
+        await expect.element(page.getByText('The value must be less than 5')).toBeVisible();
+        await expect.element(page.getByText('Step 1 of 2')).toBeVisible();
+    });
+
+    test('a failed evaluation keeps the current state and is retried before continuing', async () => {
+        mockVisibility(() => new HttpResponse(null, { status: 500 }));
+        await renderViewer();
+        await page.getByLabelText('Your name').fill('John');
+        await page.getByText('Yes', { exact: true }).click();
+        await expect.poll(() => visibility_requests.length).toBe(1);
+        await page.getByRole('button', { name: 'Continue' }).click();
+        await expect.poll(() => visibility_requests.length).toBe(2);
+        await expect.element(page.getByText('Step 1 of 2')).toBeVisible();
+        await expect.element(page.getByText('How many')).not.toBeVisible();
+
+        mockVisibility(() => HttpResponse.json(apiVisibility(true)));
+        await page.getByRole('button', { name: 'Continue' }).click();
+        await expect.element(page.getByText('Step 2 of 2')).toBeVisible();
     });
 
     test('step by step navigation validates the current section', async () => {

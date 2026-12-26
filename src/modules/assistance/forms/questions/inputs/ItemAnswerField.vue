@@ -39,9 +39,9 @@
         config.value = result;
     });
 
-    // Register the name of the selected item so conditions based on the item name can be evaluated
+    // Register the name of the selected item so validation conditions based on the item name can be evaluated
     watch([selectedItemId, config], ([items_id, current_config]) => {
-        if (!context || items_id === null || !current_config?.schema_name) {
+        if (!context || props.question.validation_strategy === 'no_validation' || items_id === null || !current_config?.schema_name) {
             return;
         }
         getItemDisplayName(current_config.schema_name, items_id, current_config.is_tree).then((name) => {
