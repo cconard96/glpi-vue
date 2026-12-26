@@ -244,7 +244,7 @@
                         }"></TimelineItem>
                         <TimelineItem v-for="item in filtered_items" :key="`${item.type}-${item.item.id}`"
                                       :item="item" :todoListMode="view_mode === 'todo'" />
-                        <component id="timeline-new-item-form" v-if="current_new_item !== null && view_mode === 'default'" :is="current_new_item.component" @close="current_new_item = null"></component>
+                        <component id="timeline-new-item-form" v-if="current_new_item !== null && view_mode === 'default'" :is="current_new_item.component" v-bind="current_new_item.props ?? {}" @close="current_new_item = null"></component>
 
                         <div v-if="view_mode === 'todo'">
                             <div class="flex flex-col gap-4 mb-8">

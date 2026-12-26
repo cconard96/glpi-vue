@@ -63,20 +63,6 @@ export function isValueOperator(value: unknown): value is ValueOperator {
 }
 
 /**
- * Port of `VisibilityStrategy::mustBeVisible`
- */
-export function mustBeVisible(strategy: VisibilityStrategy, conditions_result: boolean): boolean {
-    switch (strategy) {
-        case VisibilityStrategy.VISIBLE_IF:
-            return conditions_result;
-        case VisibilityStrategy.HIDDEN_IF:
-            return !conditions_result;
-        default:
-            return true;
-    }
-}
-
-/**
  * Port of `ValidationStrategy::mustBeValidated`
  */
 export function mustBeValidated(strategy: ValidationStrategy, conditions_result: boolean): boolean {

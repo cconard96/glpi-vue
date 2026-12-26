@@ -4,7 +4,7 @@
     import RadioButton from "@cjdevstudios/bumblevue/radiobutton";
     import { computed, useId } from "vue";
     import { questionFieldName } from "@/modules/assistance/forms/viewer/formRendererContext";
-    import { getSelectableOptions } from "@/modules/assistance/forms/conditions/handlers";
+    import { getSelectableOptions } from "@/modules/assistance/forms/conditions/answerValues";
     import type { RenderedQuestion } from "@/modules/assistance/forms/types";
 
     const props = defineProps<{

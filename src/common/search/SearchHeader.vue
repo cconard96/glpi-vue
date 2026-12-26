@@ -66,8 +66,8 @@
                     :aria-label="showCriteria ? $t('search.criteria.hide', 'Hide search criteria') : $t('search.criteria.show', 'Show search criteria')"
                     :aria-expanded="showCriteria" @click="showCriteria = !showCriteria"/>
             <SelectButton
-                @update:model-value="searchOptions.isDeleted = $event"
-                :defaultValue="searchOptions.isDeleted"
+                @update:model-value="searchOptions.isDeleted = $event ?? false; search?.persistSearchOptions()"
+                :modelValue="searchOptions.isDeleted ?? false"
                 size="small"
                 :options="[
                     {label: $t('search.item_status.active', 'Active'), value: false},

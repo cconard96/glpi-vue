@@ -10,6 +10,7 @@ import { useI18n } from "vue-i18n";
 import { getDefaultRightChecks } from "@/common/useBaseItem.ts";
 import type { AxiosResponse } from "axios";
 import { ToastServiceMethods } from "@cjdevstudios/bumblevue";
+import { i18n } from "@/common/util/i18n.ts";
 
 type TimelineItem = components['schemas']['Followup'] | components['schemas']['TicketTask']
     | components['schemas']['ChangeTask'] | components['schemas']['ProblemTask'] | components['schemas']['Solution']
@@ -80,7 +81,7 @@ const assistanceDefinitions: Map<AssistanceType, AssistanceDefinition<Assistance
         module: 'Assistance',
         restEndpoint: 'Ticket',
         getLabel: (count: number) => {
-            const { t: $t } = useI18n();
+            const $t = i18n.global.t;
             return $t('assistance.ticket.label', count, {
                 default: 'Ticket | Tickets',
             });
@@ -100,7 +101,7 @@ const assistanceDefinitions: Map<AssistanceType, AssistanceDefinition<Assistance
         module: 'Assistance',
         restEndpoint: 'Change',
         getLabel: (count: number) => {
-            const { t: $t } = useI18n();
+            const $t = i18n.global.t;
             return $t('assistance.change.label', count, {
                 default: 'Change | Changes',
             });
@@ -121,7 +122,7 @@ const assistanceDefinitions: Map<AssistanceType, AssistanceDefinition<Assistance
         module: 'Assistance',
         restEndpoint: 'Problem',
         getLabel: (count: number) => {
-            const { t: $t } = useI18n();
+            const $t = i18n.global.t;
             return $t('assistance.problem.label', count, {
                 default: 'Problem | Problems',
             });

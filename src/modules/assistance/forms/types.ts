@@ -59,6 +59,8 @@ export interface RenderedForm {
     name: string;
     form_description: string;
     render_layout: 'single_page' | 'step_by_step';
+    /** Visibility computed by the API from the default values, or null if it is not available */
+    initial_visibility: FormVisibility | null;
     submit_button_visibility_strategy: VisibilityStrategy;
     submit_button_conditions: ConditionData[];
     sections: RenderedSection[];
@@ -74,3 +76,15 @@ export type FormAnswers = Record<number | string, unknown>;
  * (actors, items and devices, which GLPI loads from the database).
  */
 export type AnswerLabelResolver = (question: RenderedQuestion, value: string) => string | null | undefined;
+
+/** Visibility state of a form computed by the API */
+export interface FormVisibility {
+    /** Visibility of the submit button */
+    form: boolean;
+    /** Section visibility keyed by section ID */
+    sections: Record<number, boolean>;
+    /** Question visibility keyed by question ID */
+    questions: Record<number, boolean>;
+    /** Comment visibility keyed by comment ID */
+    comments: Record<number, boolean>;
+}

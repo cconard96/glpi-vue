@@ -245,8 +245,8 @@
                 onClickAction: ({ action, article }) => {
                     if (action === 'link') {
                         // TODO Link the article to the assistance item
+                        showNotImplementedToast();
                     } else if (action === 'use_as_solution') {
-                        console.log('article content', article.content);
                         current_new_item.value = {
                             component: defineAsyncComponent(() => import('./forms/SolutionForm.vue')),
                             props: {

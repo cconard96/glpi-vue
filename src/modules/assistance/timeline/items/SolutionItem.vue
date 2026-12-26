@@ -40,8 +40,10 @@
                     'ti ti-x': item.status === 4
                 }" aria-label="Solution status"></i>
                 {{ $t('assistance.solution.answer_status', {
-                status: item.status === 2 ? '@:assistance.solution.status.solved' : (item.status === 3 ? '@:assistance.solution.status.approved' : '@:assistance.solution.status.refused')
-            }, '{status}') }}
+                    status: item.status === 2
+                        ? $t('assistance.solution.status.solved', 'Solved')
+                        : (item.status === 3 ? $t('assistance.solution.status.approved', 'Approved') : $t('assistance.solution.status.refused', 'Refused'))
+                }, '{status}') }}
                 <time :datetime="item.status === 2 ? item.date_creation : item.date_approval" class="ms-2" :aria-label="$t('assistance.solution.fields.status_date', 'Status date')">
                     {{ formatRelativeTime(item.status === 2 ? item.date_creation : item.date_approval) }}
                 </time>

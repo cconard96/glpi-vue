@@ -70,7 +70,7 @@ export function useApi() {
         }
         return {
             'GLPI-Entity': session.active_entity.id,
-            'GLPI-Entity-Recursive': session.active_entity.recursive,
+            'GLPI-Entity-Recursive': !!session.active_entity.recursive,
             'GLPI-Profile': session.active_profile.id,
             'Accept-Language': getAcceptLanguageHeader(),
         }

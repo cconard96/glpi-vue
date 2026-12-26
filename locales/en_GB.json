@@ -774,6 +774,11 @@
       "answer_status": "{status}",
       "fields": {
         "status_date": "Status date"
+      },
+      "status": {
+        "refused": "Refused",
+        "approved": "Approved",
+        "solved": "Solved"
       }
     },
     "document": {
@@ -1222,6 +1227,10 @@
   },
   "form": {
     "questions": {
+      "file": {
+        "unsupported": "",
+        "unsupported_mandatory": ""
+      },
       "item": {
         "unsupported_itemtype": "",
         "category": {
@@ -1258,10 +1267,10 @@
       "email": ""
     },
     "submit": {
-      "not_supported": {
-        "title": "",
-        "detail": ""
-      },
+      "success": "",
+      "error": ""
+    },
+    "visibility": {
       "error": ""
     },
     "step_progress": "",
