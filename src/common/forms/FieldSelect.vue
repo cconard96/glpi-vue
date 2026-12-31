@@ -6,12 +6,11 @@
      * A TreeSelect is used when `treeMode` is set or when any provided option has children.
      * The model value is always the option value (or an array of option values when `multiple`), regardless of the mode.
      */
-    import type { VirtualScrollerLazyEvent } from "@cjdevstudios/bumblevue";
     import Select from '@cjdevstudios/bumblevue/select';
     import MultiSelect from '@cjdevstudios/bumblevue/multiselect';
     import Chip from '@cjdevstudios/bumblevue/chip';
     import TreeSelect from '@cjdevstudios/bumblevue/treeselect';
-    import { computed, inject, PropType, type Ref, ref, useId } from 'vue';
+    import { computed, inject, PropType, type Ref, ref, useId, watch } from 'vue';
     import FormContextIsolation from "@/common/forms/FormContextIsolation";
     import {useDropdown} from "@/common/useDropdown";
     import { components } from "../../../data/hlapiv2_schema";
@@ -67,6 +66,20 @@
         treeMode: {
             type: Boolean,
             default: false
+        },
+        /**
+         * Custom function to lazily load the options (nested when using `treeMode`), instead of querying the items of `type`
+         */
+        loader: {
+            type: Function as PropType<() => Promise<Array<any>>>,
+            default: null
+        },
+        /**
+         * Option fields used when filtering. Only the displayed label is used by default.
+         */
+        filterFields: {
+            type: Array<string>,
+            default: undefined
         }
     });
 
@@ -222,35 +235,52 @@
     );
     const loaded = ref(false);
 
-    function onLazyLoad(event: VirtualScrollerLazyEvent) {
-        if (loaded.value || loading.value) {
+    const canLoad = computed(() => props.type !== null || props.loader !== null);
+
+    function fetchOptions(): Promise<Array<any>> {
+        if (props.loader !== null) {
+            return props.loader();
+        }
+        // load everything for now since TreeSelect does not support virtual scrolling
+        return props.treeMode ? getDropdownOptionsTree(ref('')) : getDropdownOptions(ref(''), 0, 0);
+    }
+
+    function onLazyLoad() {
+        if (!canLoad.value || loaded.value || loading.value) {
             return;
         }
 
+        const loader = props.loader;
         loading.value = true;
         loaded.value = true;
-        getDropdownOptions(ref(''), 0, 0).then((new_options) => {
-            options.value = new_options;
+        fetchOptions().then((new_options) => {
+            if (loader === props.loader) {
+                options.value = new_options;
+            }
+        }).catch((error) => {
+            console.error('Failed to load dropdown options:', error);
+            // allow trying again the next time the dropdown is opened
+            loaded.value = false;
+        }).finally(() => {
             loading.value = false;
         });
     }
 
-    function onLazyLoadTree() {
-        if (props.type === null || loaded.value || loading.value) {
-            return;
-        }
-        // load everything for now since TreeSelect does not support virtual scrolling
-        loading.value = true;
-        loaded.value = true;
-        getDropdownOptionsTree(ref('')).then((new_options) => {
-            options.value = new_options;
-            loading.value = false;
-        });
+    // Reload the next time the dropdown is opened. Current options are kept until then so the selected label can still be resolved.
+    watch(() => props.loader, () => {
+        loaded.value = false;
+    });
+
+    /**
+     * Search text of a TreeSelect node
+     */
+    function treeFilterBy(node: any): string {
+        return (props.filterFields ?? []).map((field) => node.data[field]).filter(Boolean).join(' ');
     }
 
     const virtual_scroller_options = {
-        lazy: props.type !== null,
-        onLazyLoad: props.treeMode ? onLazyLoadTree : onLazyLoad,
+        lazy: canLoad.value,
+        onLazyLoad: onLazyLoad,
         showLoader: true,
         loading: loading.value,
         itemSize: 38
@@ -264,7 +294,7 @@
         <FormContextIsolation v-if="isTree">
             <TreeSelect v-bind="treeFieldProps" :invalid="formField.field.states.invalid" :aria-labelledby="labelID" class="min-w-32" :class="label_type === 'inline' ? 'w-2/3' : ''"
                         :selectionMode="multiple ? 'multiple' : 'single'" :metaKeySelection="false" v-model="treeSelectionKeys" :options="treeNodes"
-                        :loading="loading" filter :showClear="showClear" @change="onTreeChange" @beforeShow="onLazyLoadTree"
+                        :loading="loading" filter :filterBy="filterFields ? treeFilterBy : 'label'" :showClear="showClear" @change="onTreeChange" @beforeShow="onLazyLoad"
             >
                 <template #value="slotProps">
                     <div v-if="$slots.value" class="flex align-items-center">
@@ -287,7 +317,7 @@
         </FormContextIsolation>
         <Select v-else-if="!multiple" v-bind="formField.field.props" :aria-labelledby="labelID" class="min-w-32" :class="label_type === 'inline' ? 'w-2/3' : ''"
                 :optionValue="optionValue" :optionLabel="optionLabel" v-model="selectedValue" :options="options"
-                :virtual-scroller-options="virtual_scroller_options" filter autoFilterFocus :showClear="showClear"
+                :virtual-scroller-options="virtual_scroller_options" filter :filterFields="filterFields" autoFilterFocus :showClear="showClear"
                 @change="$emit('change', $event)"
         >
             <template #value="slotProps">
@@ -307,7 +337,7 @@
         </Select>
         <MultiSelect v-else v-bind="formField.field.props" :aria-labelledby="labelID" class="min-w-32" :class="label_type === 'inline' ? 'w-2/3' : ''"
                      :dataKey="optionValue" :optionValue="optionValue" :optionLabel="optionLabel" v-model="selectedValue" :options="options"
-                     :virtual-scroller-options="virtual_scroller_options" filter autoFilterFocus display="chip" show-clear
+                     :virtual-scroller-options="virtual_scroller_options" filter :filterFields="filterFields" autoFilterFocus display="chip" show-clear
                      :pt:label="{
                          class: 'flex-wrap',
                      }"

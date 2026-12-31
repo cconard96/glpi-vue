@@ -4,6 +4,7 @@
     import Message from '@cjdevstudios/bumblevue/message';
     import { type Component, computed, inject } from "vue";
     import FieldSelect from "@/common/forms/FieldSelect.vue";
+    import SelectableValueSelect from "@/common/forms/SelectableValueSelect.vue";
 
     const props = defineProps<{
         name: string;
@@ -18,11 +19,14 @@
         (e: 'change', value: any): void;
     }>();
 
+    /** Components which display their own label */
+    const isSelectField = computed(() => ([FieldSelect, SelectableValueSelect] as unknown[]).includes(props.as));
+
 </script>
 
 <template>
     <FormField :name="name" v-slot="$slot">
-        <FieldSelect v-if="props.as === FieldSelect" v-bind="{...fieldProps, label: required && label ? `${label} *` : label}" @change="$emit('change', $event.value)"></FieldSelect>
+        <component v-if="isSelectField" :is="as" v-bind="{...fieldProps, label: required && label ? `${label} *` : label}" @change="$emit('change', $event.value)"></component>
         <!-- TODO support FloatLabel for non-FieldSelect components similar to how FieldSelect handles it. Maybe move the logic out of FieldSelect if all forms use the AdvancedForm component and this instead of Form/FormField? -->
         <label v-else-if="as && label" :class="props.as === Checkbox ? 'items-start!' : ''">
             <span>
